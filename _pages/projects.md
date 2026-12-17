@@ -15,7 +15,7 @@ Selected open-source tools and research code I build and maintain.
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/SuperAgent">Super Agent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents</p>
-      <p>A local-first desktop shell for mini-code. Native macOS window, local and SSH hosts, streaming chat, per-session settings, global model providers, and a single-file command — zero required Python dependencies.</p>
+      <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="install-snippet">
         <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>
