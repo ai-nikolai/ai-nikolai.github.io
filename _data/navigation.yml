@@ -5,6 +5,9 @@
 # prevent it from being included in the site.
 
 main:
+  - title: "Services"
+    url: /service
+
   - title: "Projects"
     url: /projects
 
@@ -13,9 +16,6 @@ main:
 
   - title: "Conferences"
     url: /conferences
-
-  - title: "Service"
-    url: /service
 
   - title: "Blog"
     url: /blog/

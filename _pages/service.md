@@ -1,5 +1,5 @@
 ---
-title: "Service"
+title: "Services"
 description: "Academic service: conference reviewing, teaching, supervision, workshop and conference organisation."
 permalink: /service
 ---

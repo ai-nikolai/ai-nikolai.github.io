@@ -8,6 +8,26 @@ permalink: /projects
 Selected open-source tools and research code I build and maintain.
 
 <div class="project-list">
+  <article class="project-item project-item--superagent">
+    <div class="project-item__media">
+      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="Super Agent desktop app showing a chat session in the dark solar theme" loading="lazy">
+    </div>
+    <div class="project-item__body">
+      <h2><a href="https://github.com/ai-nikolai/SuperAgent">Super Agent</a></h2>
+      <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents</p>
+      <p>A local-first desktop shell for mini-code. Native macOS window, local and SSH hosts, streaming chat, per-session settings, global model providers, and a single-file command — zero required Python dependencies.</p>
+      <div class="install-snippet">
+        <code>curl -fsSL https://ai-nikolai.github.io/install.sh | sh</code>
+        <button type="button" class="copy-btn" data-copy="curl -fsSL https://ai-nikolai.github.io/install.sh | sh" aria-label="Copy install command">Copy</button>
+      </div>
+      <p class="project-item__links">
+        <a href="https://github.com/ai-nikolai/SuperAgent">GitHub</a>
+        <a href="https://pypi.org/project/superagent-desktop/">PyPI</a>
+        <a href="https://ai-nikolai.github.io/install.sh">Install script</a>
+      </p>
+    </div>
+  </article>
+
   <article class="project-item project-item--gif">
     <div class="project-item__media">
       <img src="{{ site.baseurl }}/images/projects/mini-code-cli.gif" alt="mini-code-cli running in a terminal" loading="lazy">

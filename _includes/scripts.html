@@ -1,3 +1,34 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script>
+document.addEventListener("click", function (event) {
+  var button = event.target.closest("[data-copy]");
+  if (!button) return;
+  var text = button.getAttribute("data-copy");
+  var original = button.getAttribute("data-label") || button.textContent;
+  function done(ok) {
+    button.textContent = ok ? "Copied!" : "Copy failed";
+    button.classList.toggle("is-copied", ok);
+    window.setTimeout(function () {
+      button.textContent = original;
+      button.classList.remove("is-copied");
+    }, 1600);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  } else {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+    done(ok);
+  }
+});
+</script>
 
 {% include analytics.html %}
