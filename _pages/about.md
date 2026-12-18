@@ -18,7 +18,7 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
 
 ## News & Updates
 
-- [**2026.12**] Released **Super Agent** — a local-first desktop app for [mini-code-cli](https://github.com/ai-nikolai/mini-code-cli) with host-grouped sessions, dynamic SSH auth, session export and per-session settings.
+- [**2026.12**] Released **[SuperAgent](https://github.com/ai-nikolai/SuperAgent)** — a local-first desktop app for [mini-code-cli](https://github.com/ai-nikolai/mini-code-cli) with host-grouped sessions, dynamic SSH auth, session export and per-session settings.
 - [**2026.11**] Released two open-source projects: [**mini-code-cli**](https://github.com/ai-nikolai/mini-code-cli) and [**optimizer-agent**](https://github.com/ai-nikolai/optimizer-agent)
 - [**2026.10**] **Workshop @ EMNLP 2026** — Co-organised [**REALM 2**](https://realm-workshop.github.io) (Second Workshop for Research on Agent Language Models) in Budapest
 - [**2026.06**] Organised the [Imperial Computing Conference](https://icc.doc.ic.ac.uk) (ICC 26)
@@ -34,12 +34,13 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
 
 <div class="project-grid">
   <div class="project-card">
-    <h3><a href="https://github.com/ai-nikolai/SuperAgent">Super Agent</a></h3>
+    <h3><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h3>
     <p>A local-first desktop shell for mini-code — host-grouped sessions, dynamic SSH authentication, SSH session export to Local, streaming chat and per-session settings.</p>
     <div class="project-card__meta">Python · Desktop app · Local &amp; SSH agents</div>
     <div class="project-card__links">
       <a href="https://github.com/ai-nikolai/SuperAgent">GitHub</a>
       <a href="https://pypi.org/project/superagent-desktop/">PyPI</a>
+      <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest">Downloads</a>
     </div>
   </div>
   <div class="project-card">

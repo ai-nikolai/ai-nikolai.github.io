@@ -373,7 +373,7 @@ h6 {
   font-weight: 600;
 }
 
-/* Super Agent install snippet on the projects page */
+/* SuperAgent install snippet on the projects page */
 .project-item--superagent .project-item__media img {
   aspect-ratio: 10 / 7;
 }
@@ -439,4 +439,60 @@ h6 {
   .project-item__body .copy-btn {
     align-self: flex-end;
   }
+}
+
+/* SuperAgent desktop download buttons */
+.app-downloads {
+  margin: 0.9em 0 0.3em;
+}
+
+.app-downloads__label {
+  display: block;
+  margin-bottom: 0.4em;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.app-downloads__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.app-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  background: #fafbfc;
+  color: var(--global-text-color);
+  text-decoration: none;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.app-download:hover {
+  border-color: var(--global-link-color);
+  background: #fff;
+  text-decoration: none;
+}
+
+.app-download i {
+  width: 1.15em;
+  text-align: center;
+  font-size: 1.05em;
+  color: var(--global-link-color);
+}
+
+.app-download small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--global-text-color-light);
 }

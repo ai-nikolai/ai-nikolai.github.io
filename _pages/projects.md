@@ -10,12 +10,33 @@ Selected open-source tools and research code I build and maintain.
 <div class="project-list">
   <article class="project-item project-item--superagent">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="Super Agent desktop app showing a chat session in the dark solar theme" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="SuperAgent desktop app showing a chat session in the dark solar theme" loading="lazy">
     </div>
     <div class="project-item__body">
-      <h2><a href="https://github.com/ai-nikolai/SuperAgent">Super Agent</a></h2>
+      <h2><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents</p>
       <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
+      <div class="app-downloads">
+        <span class="app-downloads__label">Download the desktop app</span>
+        <div class="app-downloads__grid">
+          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg">
+            <i class="fab fa-apple" aria-hidden="true"></i>
+            <span>macOS<small>Apple silicon</small></span>
+          </a>
+          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg">
+            <i class="fab fa-apple" aria-hidden="true"></i>
+            <span>macOS<small>Intel</small></span>
+          </a>
+          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz">
+            <i class="fab fa-linux" aria-hidden="true"></i>
+            <span>Linux<small>x86_64</small></span>
+          </a>
+          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip">
+            <i class="fab fa-windows" aria-hidden="true"></i>
+            <span>Windows<small>x64</small></span>
+          </a>
+        </div>
+      </div>
       <div class="install-snippet">
         <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>
