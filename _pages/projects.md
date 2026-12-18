@@ -37,6 +37,7 @@ Selected open-source tools and research code I build and maintain.
           </a>
         </div>
       </div>
+      <p class="app-downloads__note">macOS builds are Developer ID signed and notarized when release signing secrets are configured. If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</p>
       <div class="install-snippet">
         <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>
