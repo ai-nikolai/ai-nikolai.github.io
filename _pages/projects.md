@@ -19,25 +19,25 @@ Selected open-source tools and research code I build and maintain.
       <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app</span>
         <div class="app-downloads__grid">
-          <button type="button" class="app-download" data-app-option data-os="curl" data-label="CURL command" aria-pressed="false">
+          <button type="button" class="app-download" data-app-option data-os="curl" data-label="CURL command" aria-pressed="false" title="CURL install command">
             <i class="fas fa-terminal" aria-hidden="true"></i>
-            <span>CURL<small>command line</small></span>
+            <span>CURL</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" aria-pressed="false">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" aria-pressed="false" title="macOS (Apple silicon)">
             <i class="fab fa-apple" aria-hidden="true"></i>
-            <span>macOS<small>Apple silicon</small></span>
+            <span>macOS arm64</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg" aria-pressed="false">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg" aria-pressed="false" title="macOS (Intel)">
             <i class="fab fa-apple" aria-hidden="true"></i>
-            <span>macOS<small>Intel</small></span>
+            <span>macOS x64</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz" aria-pressed="false">
+          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
             <i class="fab fa-linux" aria-hidden="true"></i>
-            <span>Linux<small>x86_64</small></span>
+            <span>Linux</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip" aria-pressed="false">
+          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
             <i class="fab fa-windows" aria-hidden="true"></i>
-            <span>Windows<small>x64</small></span>
+            <span>Windows</span>
           </button>
         </div>
         <div class="app-downloads__action">

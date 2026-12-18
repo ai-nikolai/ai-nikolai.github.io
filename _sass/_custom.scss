@@ -233,7 +233,9 @@ h6 {
   aspect-ratio: 1 / 1;
 }
 
-.project-item__body h2 {
+.project-item__body h2,
+.page__content .project-item__body h2,
+.page__content .project-item__body h2:first-of-type {
   margin: 0 0 0.15em;
   padding: 0;
   border-bottom: 0;
@@ -461,24 +463,28 @@ h6 {
 
 .app-downloads__grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
 }
 
 .app-download {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.65rem;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+  padding: 0.34rem 0.5rem;
   border: 1px solid var(--global-border-color);
   border-radius: 6px;
   background: #fafbfc;
   color: var(--global-text-color);
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.85em;
+  font-size: 0.78em;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -523,9 +529,9 @@ h6 {
 }
 
 .app-download i {
-  width: 1.15em;
+  width: 1em;
   text-align: center;
-  font-size: 1.05em;
+  font-size: 1em;
   color: var(--global-link-color);
 }
 
