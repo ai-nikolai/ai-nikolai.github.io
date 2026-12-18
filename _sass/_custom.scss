@@ -374,6 +374,10 @@ h6 {
 }
 
 /* SuperAgent install snippet on the projects page */
+.project-item--superagent {
+  align-items: start;
+}
+
 .project-item--superagent .project-item__media img {
   aspect-ratio: 10 / 7;
 }
@@ -534,12 +538,33 @@ h6 {
 }
 
 .app-downloads__note {
-  margin: 0.55em 0 0.1em;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.65em 0 0.2em;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b9d7df;
+  border-left: 3px solid var(--global-link-color);
+  border-radius: 6px;
+  background: #eef6f8;
+  color: #25424a;
   font-size: 0.82em;
-  line-height: 1.45;
-  color: var(--global-text-color-light);
+  line-height: 1.5;
+}
+
+.app-downloads__note-icon {
+  flex: 0 0 auto;
+  margin-top: 0.18em;
+  color: var(--global-link-color);
 }
 
 .app-downloads__note code {
+  padding: 0.05em 0.25em;
+  border-radius: 3px;
+  background: #dcecf0;
   font-size: 0.92em;
+}
+
+.app-downloads__action .install-snippet {
+  margin: 0.3em 0 0.1em;
 }

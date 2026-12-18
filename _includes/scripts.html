@@ -47,19 +47,26 @@ document.addEventListener("click", function (event) {
   }
   option.classList.add("is-selected");
   option.setAttribute("aria-pressed", "true");
+  var os = option.getAttribute("data-os");
   var download = root.querySelector("[data-app-download-button]");
   var label = root.querySelector("[data-app-download-label]");
+  var curl = root.querySelector("[data-app-curl]");
   if (download) {
-    download.href = option.getAttribute("data-url");
-    download.setAttribute("download", "");
-    if (label) label.textContent = "Download for " + option.getAttribute("data-label");
-    download.classList.remove("hidden");
+    if (os === "curl") {
+      download.classList.add("hidden");
+    } else {
+      download.href = option.getAttribute("data-url");
+      download.setAttribute("download", "");
+      if (label) label.textContent = "Download for " + option.getAttribute("data-label");
+      download.classList.remove("hidden");
+    }
   }
+  if (curl) curl.classList.toggle("hidden", os !== "curl");
   var notes = root.querySelectorAll("[data-app-note]");
   for (var j = 0; j < notes.length; j++) {
     notes[j].classList.toggle(
       "hidden",
-      notes[j].getAttribute("data-app-note") !== option.getAttribute("data-os")
+      notes[j].getAttribute("data-app-note") !== os
     );
   }
 });

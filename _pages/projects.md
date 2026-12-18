@@ -19,6 +19,10 @@ Selected open-source tools and research code I build and maintain.
       <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app</span>
         <div class="app-downloads__grid">
+          <button type="button" class="app-download" data-app-option data-os="curl" data-label="CURL command" aria-pressed="false">
+            <i class="fas fa-terminal" aria-hidden="true"></i>
+            <span>CURL<small>command line</small></span>
+          </button>
           <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" aria-pressed="false">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS<small>Apple silicon</small></span>
@@ -41,13 +45,19 @@ Selected open-source tools and research code I build and maintain.
             <i class="fas fa-download" aria-hidden="true"></i>
             <span data-app-download-label>Download</span>
           </a>
+          <div class="install-snippet hidden" data-app-curl>
+            <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
+            <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>
+          </div>
         </div>
-        <p class="app-downloads__note hidden" data-app-note="apple">macOS builds are Developer ID signed locally (notarization pending). If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</p>
-        <p class="app-downloads__note hidden" data-app-note="windows">Windows may show a SmartScreen warning because the executable is not Authenticode-signed; choose <strong>More info</strong> → <strong>Run anyway</strong>.</p>
-      </div>
-      <div class="install-snippet">
-        <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
-        <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>
+        <div class="app-downloads__note hidden" data-app-note="apple">
+          <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
+          <span>macOS builds are Developer ID signed locally (notarization pending). If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</span>
+        </div>
+        <div class="app-downloads__note hidden" data-app-note="windows">
+          <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
+          <span>Windows may show a SmartScreen warning because the executable is not Authenticode-signed; choose <strong>More info</strong> → <strong>Run anyway</strong>.</span>
+        </div>
       </div>
       <p class="project-item__links">
         <a href="https://github.com/ai-nikolai/SuperAgent">GitHub</a>
