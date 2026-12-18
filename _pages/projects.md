@@ -25,11 +25,11 @@ Selected open-source tools and research code I build and maintain.
           </button>
           <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" aria-pressed="false" title="macOS (Apple silicon)">
             <i class="fab fa-apple" aria-hidden="true"></i>
-            <span>macOS arm64</span>
+            <span>macOS ARM</span>
           </button>
           <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg" aria-pressed="false" title="macOS (Intel)">
             <i class="fab fa-apple" aria-hidden="true"></i>
-            <span>macOS x64</span>
+            <span>macOS Intel</span>
           </button>
           <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
             <i class="fab fa-linux" aria-hidden="true"></i>
