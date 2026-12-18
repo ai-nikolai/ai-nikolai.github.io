@@ -16,28 +16,35 @@ Selected open-source tools and research code I build and maintain.
       <h2><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents</p>
       <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
-      <div class="app-downloads">
+      <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app</span>
         <div class="app-downloads__grid">
-          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" aria-pressed="false">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS<small>Apple silicon</small></span>
-          </a>
-          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg">
+          </button>
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg" aria-pressed="false">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS<small>Intel</small></span>
-          </a>
-          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz">
+          </button>
+          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz" aria-pressed="false">
             <i class="fab fa-linux" aria-hidden="true"></i>
             <span>Linux<small>x86_64</small></span>
-          </a>
-          <a class="app-download" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip">
+          </button>
+          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip" aria-pressed="false">
             <i class="fab fa-windows" aria-hidden="true"></i>
             <span>Windows<small>x64</small></span>
+          </button>
+        </div>
+        <div class="app-downloads__action">
+          <a class="app-download-button hidden" data-app-download-button href="#" rel="noopener">
+            <i class="fas fa-download" aria-hidden="true"></i>
+            <span data-app-download-label>Download</span>
           </a>
         </div>
+        <p class="app-downloads__note hidden" data-app-note="apple">macOS builds are Developer ID signed locally (notarization pending). If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</p>
+        <p class="app-downloads__note hidden" data-app-note="windows">Windows may show a SmartScreen warning because the executable is not Authenticode-signed; choose <strong>More info</strong> → <strong>Run anyway</strong>.</p>
       </div>
-      <p class="app-downloads__note">macOS builds are Developer ID signed and notarized when release signing secrets are configured. If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</p>
       <div class="install-snippet">
         <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://nikolairozanov.com/install.sh | sh" aria-label="Copy install command">Copy</button>

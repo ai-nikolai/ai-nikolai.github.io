@@ -35,6 +35,34 @@ document.addEventListener("click", function (event) {
     done(fallbackCopy());
   }
 });
+document.addEventListener("click", function (event) {
+  var option = event.target.closest("[data-app-option]");
+  if (!option) return;
+  var root = option.closest("[data-app-downloads]");
+  if (!root) return;
+  var options = root.querySelectorAll("[data-app-option]");
+  for (var i = 0; i < options.length; i++) {
+    options[i].classList.remove("is-selected");
+    options[i].setAttribute("aria-pressed", "false");
+  }
+  option.classList.add("is-selected");
+  option.setAttribute("aria-pressed", "true");
+  var download = root.querySelector("[data-app-download-button]");
+  var label = root.querySelector("[data-app-download-label]");
+  if (download) {
+    download.href = option.getAttribute("data-url");
+    download.setAttribute("download", "");
+    if (label) label.textContent = "Download for " + option.getAttribute("data-label");
+    download.classList.remove("hidden");
+  }
+  var notes = root.querySelectorAll("[data-app-note]");
+  for (var j = 0; j < notes.length; j++) {
+    notes[j].classList.toggle(
+      "hidden",
+      notes[j].getAttribute("data-app-note") !== option.getAttribute("data-os")
+    );
+  }
+});
 </script>
 
 {% include analytics.html %}
