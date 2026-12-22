@@ -18,6 +18,15 @@ Selected open-source tools and research code I build and maintain.
       <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app</span>
+        <div class="app-downloads__fallback">
+          <p class="project-item__links">
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-arm64.dmg" rel="noopener">macOS (Apple silicon)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-macos-x86_64.dmg" rel="noopener">macOS (Intel)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-windows-x64.zip" rel="noopener">Windows (x64)</a>
+          </p>
+          <p class="app-downloads__fallback-curl">Or install from the terminal: <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code></p>
+        </div>
         <div class="app-downloads__grid">
           <button type="button" class="app-download" data-app-option data-os="curl" data-label="CURL command" aria-pressed="false" title="CURL install command">
             <i class="fas fa-terminal" aria-hidden="true"></i>

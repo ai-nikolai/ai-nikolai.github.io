@@ -1,5 +1,14 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
 <script>
+/* Progressive enhancement for the SuperAgent download widget: the markup ships
+   plain download links, and this script swaps them for the OS picker. If JS is
+   disabled or blocked by CSP, the plain links stay visible and usable. */
+(function () {
+  var widgets = document.querySelectorAll("[data-app-downloads]");
+  for (var i = 0; i < widgets.length; i++) {
+    widgets[i].classList.add("is-enhanced");
+  }
+})();
 document.addEventListener("click", function (event) {
   var button = event.target.closest("[data-copy]");
   if (!button) return;

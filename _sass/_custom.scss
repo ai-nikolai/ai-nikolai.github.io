@@ -461,6 +461,32 @@ h6 {
   color: var(--global-text-color-light);
 }
 
+/* Progressive enhancement: the markup ships plain download links, and the
+   inline script adds .is-enhanced to swap them for the OS picker. Without
+   JS (or if the inline script is blocked by CSP) the links stay visible. */
+.app-downloads:not(.is-enhanced) .app-downloads__grid,
+.app-downloads:not(.is-enhanced) .app-downloads__action {
+  display: none;
+}
+
+.app-downloads.is-enhanced .app-downloads__fallback {
+  display: none;
+}
+
+.app-downloads__fallback-curl {
+  margin: 0.35em 0 0;
+  font-size: 0.85em;
+}
+
+.app-downloads__fallback-curl code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--global-code-background-color);
+  color: var(--global-code-text-color);
+  font-size: 0.95em;
+  word-break: break-word;
+}
+
 .app-downloads__grid {
   display: flex;
   flex-wrap: nowrap;
