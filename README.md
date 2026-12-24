@@ -42,6 +42,24 @@ docker compose up
 
 Use root-relative links (`{{ site.baseurl }}/files/...`) rather than absolute production URLs so local previews work.
 
+## Published downloads
+
+Two files at the repository root are served directly to users and are **mirrored copies** of files that live in [SuperAgent](https://github.com/ai-nikolai/SuperAgent):
+
+| File | Served as | Source of truth |
+|---|---|---|
+| `install.sh` | <https://nikolairozanov.com/install.sh> | `SuperAgent/install.sh` |
+| `install.ps1` | <https://nikolairozanov.com/install.ps1> | `SuperAgent/install.ps1` |
+
+When either installer changes, copy it over before pushing:
+
+```bash
+cp ../SuperAgent/install.sh  install.sh
+cp ../SuperAgent/install.ps1 install.ps1
+```
+
+The download buttons in `_pages/projects.md` point at `github.com/ai-nikolai/SuperAgent/releases/latest/download/<asset>`, so they follow the newest SuperAgent release on their own — they only need editing if an asset name changes or the prose goes stale (for example the macOS signing/notarization note). The full SuperAgent release procedure, including the macOS signing secrets, is in `SuperAgent/docs/RELEASING.md`.
+
 ## Deployment
 
 Push to `master`. GitHub Pages builds the site and publishes it to the custom domain configured in `CNAME`.
