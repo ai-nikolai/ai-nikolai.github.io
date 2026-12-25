@@ -61,7 +61,7 @@ Selected open-source tools and research code I build and maintain.
         </div>
         <div class="app-downloads__note hidden" data-app-note="apple">
           <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
-          <span>macOS builds are Developer ID signed locally (notarization pending). If Gatekeeper blocks the first launch, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</span>
+          <span>macOS builds are Developer ID signed and notarized by Apple, so they open without a Gatekeeper warning. Releases up to 0.1.41 were signed but not notarized: if Gatekeeper blocks one of those, right-click <strong>SuperAgent</strong> → <strong>Open</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/SuperAgent.app</code>).</span>
         </div>
         <div class="app-downloads__note hidden" data-app-note="windows">
           <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
