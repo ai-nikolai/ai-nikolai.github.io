@@ -10,7 +10,7 @@ Selected open-source tools and research code I build and maintain.
 <div class="project-list">
   <article class="project-item project-item--superagent">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="MoonOceans Agent desktop app showing a chat session in the dark theme" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/moonoceans.jpg" alt="MoonOceans Agent desktop app showing a chat session in the MoonOceans night-ocean theme" loading="lazy">
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/MoonOceansAgent">MoonOceans Agent</a></h2>
