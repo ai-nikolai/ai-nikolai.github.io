@@ -58,7 +58,7 @@ cp ../SuperAgent/install.sh  install.sh
 cp ../SuperAgent/install.ps1 install.ps1
 ```
 
-The download buttons in `_pages/projects.md` are **version-pinned**: the release bundles carry the version in their file name (`SuperAgent-0.1.43-macos-arm64.dmg`), so the page names the release it points at in three places — the `project-item__tag` line, the "Download the desktop app — vX.Y.Z" label, and each `data-url`/`href`. Update all of them together on every SuperAgent release, plus the Intel macOS links if an Intel build exists (they currently point at the last one, 0.1.40). The `curl` installer needs no change: `install.sh` resolves the newest release itself. The full SuperAgent release procedure is in `SuperAgent/docs/RELEASING.md`.
+The download buttons in `_pages/projects.md` are **version-pinned**: the release bundles carry the version in their file name (`SuperAgent-0.1.43-macos-arm64.dmg`), so the page names the release it points at in three places — the `project-item__tag` line, the "Download the desktop app — vX.Y.Z" label, and each `data-url`/`href`. Update all of them together on every SuperAgent release. macOS ships a single universal build (arm64 + x86_64), so there is one macOS button. The `curl` installer needs no change: `install.sh` resolves the newest release itself. The full SuperAgent release procedure is in `SuperAgent/docs/RELEASING.md`.
 
 ## Deployment
 

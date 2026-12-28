@@ -85,11 +85,20 @@ case "$arch" in
 esac
 
 asset="superagent-${platform}-${cpu}"
-if [ -n "$VERSION" ]; then
-  url="https://github.com/${REPO}/releases/download/v${VERSION}/${asset}"
+# macOS releases ship a universal (arm64 + x86_64) binary: prefer it, and fall
+# back to the per-architecture asset that older releases carried.
+if [ "$platform" = "macos" ]; then
+  assets="superagent-macos-universal $asset"
 else
-  url="https://github.com/${REPO}/releases/latest/download/${asset}"
+  assets="$asset"
 fi
+asset_url() {
+  if [ -n "$VERSION" ]; then
+    printf '%s' "https://github.com/${REPO}/releases/download/v${VERSION}/$1"
+  else
+    printf '%s' "https://github.com/${REPO}/releases/latest/download/$1"
+  fi
+}
 
 tmp="${TMPDIR:-/tmp}/superagent-download.$$"
 staged="$INSTALL_DIR/.superagent-download.$$"
@@ -99,20 +108,22 @@ cleanup() {
 trap cleanup EXIT HUP INT TERM
 
 echo "Downloading SuperAgent (${platform}/${cpu})..."
-if command -v curl >/dev/null 2>&1; then
-  if ! curl -fL --retry 3 --connect-timeout 15 -o "$tmp" "$url"; then
-    echo "error: could not download $url" >&2
-    echo "Alternative: pipx install superagent-desktop" >&2
+fetched=""
+for candidate in $assets; do
+  url="$(asset_url "$candidate")"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL --retry 3 --connect-timeout 15 -o "$tmp" "$url" && fetched="$candidate" && break
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$tmp" "$url" && fetched="$candidate" && break
+  else
+    echo "error: curl or wget is required" >&2
     exit 1
   fi
-elif command -v wget >/dev/null 2>&1; then
-  if ! wget -q -O "$tmp" "$url"; then
-    echo "error: could not download $url" >&2
-    echo "Alternative: pipx install superagent-desktop" >&2
-    exit 1
-  fi
-else
-  echo "error: curl or wget is required" >&2
+  echo "  ($candidate not available, trying the next asset)"
+done
+if [ -z "$fetched" ]; then
+  echo "error: could not download any of: $assets" >&2
+  echo "Alternative: pipx install superagent-desktop" >&2
   exit 1
 fi
 
