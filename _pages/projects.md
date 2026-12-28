@@ -14,15 +14,15 @@ Selected open-source tools and research code I build and maintain.
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h2>
-      <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.45</p>
+      <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.46</p>
       <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="app-downloads" data-app-downloads>
-        <span class="app-downloads__label">Download the desktop app — v0.1.45</span>
+        <span class="app-downloads__label">Download the desktop app — v0.1.46</span>
         <div class="app-downloads__fallback">
           <p class="project-item__links">
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-macos-universal.dmg" rel="noopener">macOS (universal)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-windows-x64.zip" rel="noopener">Windows (x64)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-macos-universal.dmg" rel="noopener">macOS (universal)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-windows-x64.zip" rel="noopener">Windows (x64)</a>
           </p>
           <p class="app-downloads__fallback-curl">Or install from the terminal: <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code></p>
         </div>
@@ -31,15 +31,15 @@ Selected open-source tools and research code I build and maintain.
             <i class="fas fa-terminal" aria-hidden="true"></i>
             <span>CURL</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (universal)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-macos-universal.dmg" aria-pressed="false" title="macOS (universal: Apple silicon and Intel)">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (universal)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-macos-universal.dmg" aria-pressed="false" title="macOS (universal: Apple silicon and Intel)">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
+          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
             <i class="fab fa-linux" aria-hidden="true"></i>
             <span>Linux</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.45/SuperAgent-0.1.45-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
+          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
             <i class="fab fa-windows" aria-hidden="true"></i>
             <span>Windows</span>
           </button>
