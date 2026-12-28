@@ -85,10 +85,14 @@ case "$arch" in
 esac
 
 asset="superagent-${platform}-${cpu}"
-# macOS releases ship a universal (arm64 + x86_64) binary: prefer it, and fall
-# back to the per-architecture asset that older releases carried.
+# macOS ships a native arm64 build (smaller, no translation on Apple silicon) and
+# a universal build for Intel; each prefers its own, then the other.
 if [ "$platform" = "macos" ]; then
-  assets="superagent-macos-universal $asset"
+  if [ "$cpu" = "arm64" ]; then
+    assets="superagent-macos-arm64 superagent-macos-universal $asset"
+  else
+    assets="superagent-macos-universal $asset"
+  fi
 else
   assets="$asset"
 fi

@@ -14,15 +14,16 @@ Selected open-source tools and research code I build and maintain.
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h2>
-      <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.46</p>
+      <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.47</p>
       <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="app-downloads" data-app-downloads>
-        <span class="app-downloads__label">Download the desktop app — v0.1.46</span>
+        <span class="app-downloads__label">Download the desktop app — v0.1.47</span>
         <div class="app-downloads__fallback">
           <p class="project-item__links">
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-macos-universal.dmg" rel="noopener">macOS (universal)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-windows-x64.zip" rel="noopener">Windows (x64)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-macos-arm64.dmg" rel="noopener">macOS (Apple silicon)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-macos-universal.dmg" rel="noopener">macOS (Intel)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
+            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-windows-x64.zip" rel="noopener">Windows (x64)</a>
           </p>
           <p class="app-downloads__fallback-curl">Or install from the terminal: <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code></p>
         </div>
@@ -31,15 +32,19 @@ Selected open-source tools and research code I build and maintain.
             <i class="fas fa-terminal" aria-hidden="true"></i>
             <span>CURL</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (universal)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-macos-universal.dmg" aria-pressed="false" title="macOS (universal: Apple silicon and Intel)">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-macos-arm64.dmg" aria-pressed="false" title="macOS (Apple silicon, native arm64 build)">
             <i class="fab fa-apple" aria-hidden="true"></i>
-            <span>macOS</span>
+            <span>macOS ARM</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-macos-universal.dmg" aria-pressed="false" title="macOS (Intel: universal build, runs on Apple silicon too)">
+            <i class="fab fa-apple" aria-hidden="true"></i>
+            <span>macOS Intel</span>
+          </button>
+          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
             <i class="fab fa-linux" aria-hidden="true"></i>
             <span>Linux</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.46/SuperAgent-0.1.46-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
+          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.47/SuperAgent-0.1.47-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
             <i class="fab fa-windows" aria-hidden="true"></i>
             <span>Windows</span>
           </button>
@@ -56,7 +61,7 @@ Selected open-source tools and research code I build and maintain.
         </div>
         <div class="app-downloads__note hidden" data-app-note="apple">
           <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
-          <span>One universal macOS build covers Apple silicon and Intel; it is Developer ID signed and notarized by Apple, so it opens without a Gatekeeper warning.</span>
+          <span>Apple silicon gets a native arm64 build; Intel (or anything else) gets the universal build, which also runs on Apple silicon. Both are Developer ID signed and notarized by Apple, so they open without a Gatekeeper warning.</span>
         </div>
         <div class="app-downloads__note hidden" data-app-note="windows">
           <i class="fas fa-circle-info app-downloads__note-icon" aria-hidden="true"></i>
