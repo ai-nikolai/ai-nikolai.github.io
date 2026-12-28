@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" width="1000" height="625" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">StateAct — state tracking and self-prompting</title>
+  <desc id="dsc">Chains of state replace chains of thought for base LLM agents</desc>
+  <style>
+  .bg{fill:#ffffff}
+  .t{font:600 40px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#22303a}
+  .st{font:400 27px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#54636e}
+  .n{font:600 32px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#22303a;text-anchor:middle}
+  .ns{font:400 25px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#54636e;text-anchor:middle}
+  .bn{font:600 24px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle}
+  .cap{font:400 26px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#3f4c56}
+  .bx{fill:#eef5f7;stroke:#c9dde4;stroke-width:2}
+  .badge{fill:#1c6b82}
+  .arw{stroke:#1c6b82;stroke-width:3;fill:none}
+  .lbl{font:600 24px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#1c6b82;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c6b82"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1000" height="625"/>
+  <text class="t" x="25" y="74">StateAct — state tracking and self-prompting</text>
+  <text class="st" x="25" y="118">Chains of state replace chains of thought for base LLM agents</text>
+  <rect class="bx" x="25" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="125" cy="203" r="22"/>
+  <text class="bn" x="125" y="211">1</text>
+  <text class="n" x="125" y="297">Observation</text>
+  <text class="ns" x="125" y="337">environment</text>
+  <text class="ns" x="125" y="367">feedback</text>
+  <rect class="bx" x="275" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="375" cy="203" r="22"/>
+  <text class="bn" x="375" y="211">2</text>
+  <text class="n" x="375" y="297">State</text>
+  <text class="ns" x="375" y="337">chain-of-states,</text>
+  <text class="ns" x="375" y="367">built each step</text>
+  <rect class="bx" x="525" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="625" cy="203" r="22"/>
+  <text class="bn" x="625" y="211">3</text>
+  <text class="n" x="625" y="297">Self-prompt</text>
+  <text class="ns" x="625" y="337">goal restated</text>
+  <text class="ns" x="625" y="367">every step</text>
+  <rect class="bx" x="775" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="875" cy="203" r="22"/>
+  <text class="bn" x="875" y="211">4</text>
+  <text class="n" x="875" y="297">Action</text>
+  <text class="ns" x="875" y="337">agent acts in</text>
+  <text class="ns" x="875" y="367">the environment</text>
+  <path class="arw" d="M232 305 H266" marker-end="url(#head)"/>
+  <path class="arw" d="M482 305 H516" marker-end="url(#head)"/>
+  <path class="arw" d="M732 305 H766" marker-end="url(#head)"/>
+  <path class="arw" d="M875 379 V437 H125 V385" marker-end="url(#head)"/>
+  <text class="lbl" x="500" y="423">next step</text>
+  <text class="cap" x="25" y="528">Beats ReAct by &gt;10% ALFWorld · +30% TextCraft · +7% WebShop</text>
+  <text class="cap" x="25" y="566">No training, no retrieval; drop-in for ReAct with test-time scaling</text>
+</svg>

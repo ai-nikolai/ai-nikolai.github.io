@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" width="1000" height="625" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Optimizer Agent — a closed optimisation loop</title>
+  <desc id="dsc">The LLM proposes, a harness scores, the best become the next prompt</desc>
+  <style>
+  .bg{fill:#ffffff}
+  .t{font:600 40px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#22303a}
+  .st{font:400 27px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#54636e}
+  .n{font:600 32px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#22303a;text-anchor:middle}
+  .ns{font:400 25px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#54636e;text-anchor:middle}
+  .bn{font:600 24px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#ffffff;text-anchor:middle}
+  .cap{font:400 26px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#3f4c56}
+  .bx{fill:#eef5f7;stroke:#c9dde4;stroke-width:2}
+  .badge{fill:#1c6b82}
+  .arw{stroke:#1c6b82;stroke-width:3;fill:none}
+  .lbl{font:600 24px 'Atkinson Hyperlegible',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#1c6b82;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c6b82"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1000" height="625"/>
+  <text class="t" x="25" y="74">Optimizer Agent — a closed optimisation loop</text>
+  <text class="st" x="25" y="118">The LLM proposes, a harness scores, the best become the next prompt</text>
+  <rect class="bx" x="25" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="125" cy="203" r="22"/>
+  <text class="bn" x="125" y="211">1</text>
+  <text class="n" x="125" y="297">Prompt</text>
+  <text class="ns" x="125" y="337">task and</text>
+  <text class="ns" x="125" y="367">reference</text>
+  <rect class="bx" x="275" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="375" cy="203" r="22"/>
+  <text class="bn" x="375" y="211">2</text>
+  <text class="n" x="375" y="297">LLM agent</text>
+  <text class="ns" x="375" y="337">sglang ·</text>
+  <text class="ns" x="375" y="367">vLLM</text>
+  <rect class="bx" x="525" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="625" cy="203" r="22"/>
+  <text class="bn" x="625" y="211">3</text>
+  <text class="n" x="625" y="297">Evaluator</text>
+  <text class="ns" x="625" y="337">compile ·</text>
+  <text class="ns" x="625" y="367">benchmark</text>
+  <rect class="bx" x="775" y="235" width="200" height="140" rx="12"/>
+  <circle class="badge" cx="875" cy="203" r="22"/>
+  <text class="bn" x="875" y="211">4</text>
+  <text class="n" x="875" y="297">Selection</text>
+  <text class="ns" x="875" y="337">best-N ·</text>
+  <text class="ns" x="875" y="367">MAP-Elites</text>
+  <path class="arw" d="M232 305 H266" marker-end="url(#head)"/>
+  <path class="arw" d="M482 305 H516" marker-end="url(#head)"/>
+  <path class="arw" d="M732 305 H766" marker-end="url(#head)"/>
+  <path class="arw" d="M875 379 V437 H375 V385" marker-end="url(#head)"/>
+  <text class="lbl" x="625" y="423">next generation</text>
+  <text class="cap" x="25" y="528">Islands run independently · N samples per generation</text>
+  <text class="cap" x="25" y="566">Guards: monkey-patching · thread injection · lazy evaluation</text>
+</svg>

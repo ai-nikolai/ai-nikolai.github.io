@@ -44,21 +44,21 @@ Use root-relative links (`{{ site.baseurl }}/files/...`) rather than absolute pr
 
 ## Published downloads
 
-Two files at the repository root are served directly to users and are **mirrored copies** of files that live in [SuperAgent](https://github.com/ai-nikolai/MoonOceansAgent):
+MoonOceans Agent lives at <https://moonoceans.com>, which serves its own `install.sh` and `install.ps1`. Two files at this repository root are **mirrored copies** of those, kept so the older `nikolairozanov.com` URLs keep working:
 
 | File | Served as | Source of truth |
 |---|---|---|
-| `install.sh` | <https://nikolairozanov.com/install.sh> | `SuperAgent/install.sh` |
-| `install.ps1` | <https://nikolairozanov.com/install.ps1> | `SuperAgent/install.ps1` |
+| `install.sh` | <https://nikolairozanov.com/install.sh> | <https://moonoceans.com/install.sh> |
+| `install.ps1` | <https://nikolairozanov.com/install.ps1> | <https://moonoceans.com/install.ps1> |
 
 When either installer changes, copy it over before pushing:
 
 ```bash
-cp ../SuperAgent/install.sh  install.sh
-cp ../SuperAgent/install.ps1 install.ps1
+curl -fsSL https://moonoceans.com/install.sh  -o install.sh
+curl -fsSL https://moonoceans.com/install.ps1 -o install.ps1
 ```
 
-The download buttons in `_pages/projects.md` are **version-pinned**: the release bundles carry the version in their file name (`SuperAgent-0.1.43-macos-arm64.dmg`), so the page names the release it points at in three places — the `project-item__tag` line, the "Download the desktop app — vX.Y.Z" label, and each `data-url`/`href`. Update all of them together on every SuperAgent release. macOS ships two builds — a native arm64 for Apple silicon and a universal one for Intel — so there is one button per architecture. The `curl` installer needs no change: `install.sh` resolves the newest release itself. The full SuperAgent release procedure is in `SuperAgent/docs/RELEASING.md`.
+The download buttons in `_pages/projects.md` are **version-pinned**: the release bundles carry the version in their file name (`MoonOceans-0.2.2-macos-arm64.dmg`), so the page names the release it points at in three places — the `project-item__tag` line, the "Download the desktop app — vX.Y.Z" label, and each `data-url`/`href`. Update all of them together on every MoonOceans Agent release. macOS ships two builds — a native arm64 for Apple silicon and a universal one for Intel — so there is one button per architecture. The `curl` installer needs no change: `install.sh` resolves the newest release itself. The full release procedure is in [`MoonOceansAgent/docs/RELEASING.md`](https://github.com/ai-nikolai/MoonOceansAgent/blob/main/docs/RELEASING.md).
 
 ## Deployment
 
