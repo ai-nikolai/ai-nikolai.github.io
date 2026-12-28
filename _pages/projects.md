@@ -10,12 +10,12 @@ Selected open-source tools and research code I build and maintain.
 <div class="project-list">
   <article class="project-item project-item--superagent">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="SuperAgent desktop app showing a chat session in the dark solar theme" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="MoonOceans Agent desktop app showing a chat session in the dark theme" loading="lazy">
     </div>
     <div class="project-item__body">
-      <h2><a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent</a></h2>
+      <h2><a href="https://github.com/ai-nikolai/SuperAgent">MoonOceans Agent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.48</p>
-      <p>A local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
+      <p><strong>MoonOceans Agent</strong> (formerly SuperAgent) is a local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app — v0.1.48</span>
         <div class="app-downloads__fallback">
