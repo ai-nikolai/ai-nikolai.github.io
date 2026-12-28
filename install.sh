@@ -1,22 +1,22 @@
 #!/bin/sh
-# Install SuperAgent as a standalone command (no Python required).
+# Install MoonOceans as a standalone command (no Python required).
 #
 # Usage:
 #   curl -fsSL https://nikolairozanov.com/install.sh | sh
 #   curl -fsSL https://nikolairozanov.com/install.sh | sh -s -- --version <x.y.z>
 #
 # Environment variables:
-#   SUPERAGENT_VERSION      release version without the leading "v" (default: latest)
-#   SUPERAGENT_INSTALL_DIR  install directory (default: ~/.local/bin)
+#   MOONOCEANS_VERSION      release version without the leading "v" (default: latest)
+#   MOONOCEANS_INSTALL_DIR  install directory (default: ~/.local/bin)
 set -eu
 
 REPO="ai-nikolai/MoonOceansAgent"
-INSTALL_DIR="${SUPERAGENT_INSTALL_DIR:-$HOME/.local/bin}"
-VERSION="${SUPERAGENT_VERSION:-}"
+INSTALL_DIR="${MOONOCEANS_INSTALL_DIR:-$HOME/.local/bin}"
+VERSION="${MOONOCEANS_VERSION:-}"
 
 usage() {
   cat <<'EOF'
-Install SuperAgent as a standalone command.
+Install MoonOceans as a standalone command.
 
 Usage:
   curl -fsSL https://nikolairozanov.com/install.sh | sh
@@ -28,7 +28,7 @@ Options:
   -h, --help          show this help
 
 Environment:
-  SUPERAGENT_VERSION, SUPERAGENT_INSTALL_DIR
+  MOONOCEANS_VERSION, MOONOCEANS_INSTALL_DIR
 EOF
 }
 
@@ -71,7 +71,7 @@ case "$os" in
   Darwin) platform="macos" ;;
   Linux) platform="linux" ;;
   *)
-    echo "error: unsupported OS '$os'. Download a release or use: pipx install superagent-desktop" >&2
+    echo "error: unsupported OS '$os'. Download a release or use: pipx install moonoceans" >&2
     exit 1
     ;;
 esac
@@ -79,19 +79,19 @@ case "$arch" in
   x86_64|amd64) cpu="x86_64" ;;
   arm64|aarch64) cpu="arm64" ;;
   *)
-    echo "error: unsupported architecture '$arch'. Download a release or use: pipx install superagent-desktop" >&2
+    echo "error: unsupported architecture '$arch'. Download a release or use: pipx install moonoceans" >&2
     exit 1
     ;;
 esac
 
-asset="superagent-${platform}-${cpu}"
+asset="moonoceans-${platform}-${cpu}"
 # macOS ships a native arm64 build (smaller, no translation on Apple silicon) and
 # a universal build for Intel; each prefers its own, then the other.
 if [ "$platform" = "macos" ]; then
   if [ "$cpu" = "arm64" ]; then
-    assets="superagent-macos-arm64 superagent-macos-universal $asset"
+    assets="moonoceans-macos-arm64 moonoceans-macos-universal $asset"
   else
-    assets="superagent-macos-universal $asset"
+    assets="moonoceans-macos-universal $asset"
   fi
 else
   assets="$asset"
@@ -104,14 +104,14 @@ asset_url() {
   fi
 }
 
-tmp="${TMPDIR:-/tmp}/superagent-download.$$"
-staged="$INSTALL_DIR/.superagent-download.$$"
+tmp="${TMPDIR:-/tmp}/moonoceans-download.$$"
+staged="$INSTALL_DIR/.moonoceans-download.$$"
 cleanup() {
   rm -f "$tmp" "$staged"
 }
 trap cleanup EXIT HUP INT TERM
 
-echo "Downloading SuperAgent (${platform}/${cpu})..."
+echo "Downloading MoonOceans (${platform}/${cpu})..."
 fetched=""
 for candidate in $assets; do
   url="$(asset_url "$candidate")"
@@ -127,19 +127,19 @@ for candidate in $assets; do
 done
 if [ -z "$fetched" ]; then
   echo "error: could not download any of: $assets" >&2
-  echo "Alternative: pipx install superagent-desktop" >&2
+  echo "Alternative: pipx install moonoceans" >&2
   exit 1
 fi
 
 mkdir -p "$INSTALL_DIR"
 cp "$tmp" "$staged"
 chmod 0755 "$staged"
-mv -f "$staged" "$INSTALL_DIR/superagent"
+mv -f "$staged" "$INSTALL_DIR/moonoceans"
 trap - EXIT HUP INT TERM
 rm -f "$tmp"
 
-echo "Installed $INSTALL_DIR/superagent"
-"$INSTALL_DIR/superagent" --version
+echo "Installed $INSTALL_DIR/moonoceans"
+"$INSTALL_DIR/moonoceans" --version
 
 case ":${PATH:-}:" in
   *":$INSTALL_DIR:"*) ;;
@@ -151,4 +151,4 @@ case ":${PATH:-}:" in
 esac
 
 echo
-echo "Run 'superagent' to start."
+echo "Run 'moonoceans' to start."
