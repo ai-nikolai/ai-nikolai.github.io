@@ -13,17 +13,17 @@ Selected open-source tools and research code I build and maintain.
       <img src="{{ site.baseurl }}/images/projects/superagent.jpg" alt="MoonOceans Agent desktop app showing a chat session in the dark theme" loading="lazy">
     </div>
     <div class="project-item__body">
-      <h2><a href="https://github.com/ai-nikolai/SuperAgent">MoonOceans Agent</a></h2>
+      <h2><a href="https://github.com/ai-nikolai/MoonOceansAgent">MoonOceans Agent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.1.48</p>
       <p><strong>MoonOceans Agent</strong> (formerly SuperAgent) is a local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies.</p>
       <div class="app-downloads" data-app-downloads>
         <span class="app-downloads__label">Download the desktop app — v0.1.48</span>
         <div class="app-downloads__fallback">
           <p class="project-item__links">
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-arm64.dmg" rel="noopener">macOS (Apple silicon)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-universal.dmg" rel="noopener">macOS (Intel)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
-            <a href="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-windows-x64.zip" rel="noopener">Windows (x64)</a>
+            <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-arm64.dmg" rel="noopener">macOS (Apple silicon)</a>
+            <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-universal.dmg" rel="noopener">macOS (Intel)</a>
+            <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-linux-x86_64.tar.gz" rel="noopener">Linux (x86_64)</a>
+            <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-windows-x64.zip" rel="noopener">Windows (x64)</a>
           </p>
           <p class="app-downloads__fallback-curl">Or install from the terminal: <code>curl -fsSL https://nikolairozanov.com/install.sh | sh</code></p>
         </div>
@@ -32,19 +32,19 @@ Selected open-source tools and research code I build and maintain.
             <i class="fas fa-terminal" aria-hidden="true"></i>
             <span>CURL</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-arm64.dmg" aria-pressed="false" title="macOS (Apple silicon, native arm64 build)">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Apple silicon)" data-url="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-arm64.dmg" aria-pressed="false" title="macOS (Apple silicon, native arm64 build)">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS ARM</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-universal.dmg" aria-pressed="false" title="macOS (Intel: universal build, runs on Apple silicon too)">
+          <button type="button" class="app-download" data-app-option data-os="apple" data-label="macOS (Intel)" data-url="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-macos-universal.dmg" aria-pressed="false" title="macOS (Intel: universal build, runs on Apple silicon too)">
             <i class="fab fa-apple" aria-hidden="true"></i>
             <span>macOS Intel</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
+          <button type="button" class="app-download" data-app-option data-os="linux" data-label="Linux (x86_64)" data-url="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-linux-x86_64.tar.gz" aria-pressed="false" title="Linux (x86_64)">
             <i class="fab fa-linux" aria-hidden="true"></i>
             <span>Linux</span>
           </button>
-          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/SuperAgent/releases/download/v0.1.48/SuperAgent-0.1.48-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
+          <button type="button" class="app-download" data-app-option data-os="windows" data-label="Windows (x64)" data-url="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.1.48/SuperAgent-0.1.48-windows-x64.zip" aria-pressed="false" title="Windows (x64)">
             <i class="fab fa-windows" aria-hidden="true"></i>
             <span>Windows</span>
           </button>
@@ -69,7 +69,7 @@ Selected open-source tools and research code I build and maintain.
         </div>
       </div>
       <p class="project-item__links">
-        <a href="https://github.com/ai-nikolai/SuperAgent">GitHub</a>
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent">GitHub</a>
         <a href="https://pypi.org/project/superagent-desktop/">PyPI</a>
         <a href="https://nikolairozanov.com/install.sh">Install script</a>
       </p>

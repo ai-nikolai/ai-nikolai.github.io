@@ -10,7 +10,7 @@
 #   SUPERAGENT_INSTALL_DIR  install directory (default: ~/.local/bin)
 set -eu
 
-REPO="ai-nikolai/SuperAgent"
+REPO="ai-nikolai/MoonOceansAgent"
 INSTALL_DIR="${SUPERAGENT_INSTALL_DIR:-$HOME/.local/bin}"
 VERSION="${SUPERAGENT_VERSION:-}"
 

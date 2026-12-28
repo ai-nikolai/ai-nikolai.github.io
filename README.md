@@ -44,7 +44,7 @@ Use root-relative links (`{{ site.baseurl }}/files/...`) rather than absolute pr
 
 ## Published downloads
 
-Two files at the repository root are served directly to users and are **mirrored copies** of files that live in [SuperAgent](https://github.com/ai-nikolai/SuperAgent):
+Two files at the repository root are served directly to users and are **mirrored copies** of files that live in [SuperAgent](https://github.com/ai-nikolai/MoonOceansAgent):
 
 | File | Served as | Source of truth |
 |---|---|---|

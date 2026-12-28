@@ -8,7 +8,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$repo = "ai-nikolai/SuperAgent"
+$repo = "ai-nikolai/MoonOceansAgent"
 $asset = "superagent-windows-x64.exe"
 if ($Version) {
   $cleanVersion = $Version.TrimStart("v")
