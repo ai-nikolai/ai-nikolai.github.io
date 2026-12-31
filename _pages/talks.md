@@ -7,7 +7,7 @@ permalink: /talks
 
 <div class="entry-list">
   <article class="entry-card">
-    <h2 class="entry-card__title">Modern LLM Tools — vLLM, Unsloth and more</h2>
+    <h2 class="entry-card__title">Modern LLM Tools · vLLM, Unsloth and more</h2>
     <p class="entry-card__meta">Nouakchott, Mauritania (remote) · 21 October 2025</p>
     <p>Fine-tuning with low-resource QLoRA (Unsloth), serving with an efficient KV cache (vLLM), and building a local chat app with Gradio and DuckDuckGo search.</p>
     <p class="entry-card__links">
@@ -17,7 +17,7 @@ permalink: /talks
   </article>
 
   <article class="entry-card">
-    <h2 class="entry-card__title">Modern LLMs, Part 1 — Architectures</h2>
+    <h2 class="entry-card__title">Modern LLMs, Part 1 · Architectures</h2>
     <p class="entry-card__meta">MBZUAI, Abu Dhabi · 15 October 2025</p>
     <p>Main architectural innovations in attention and feed-forward layers across Qwen3, Qwen3-Next, Kimi K2, DeepSeek V3, GPT-OSS, and LongCat-Chat.</p>
     <p class="entry-card__links">
@@ -26,7 +26,7 @@ permalink: /talks
   </article>
 
   <article class="entry-card">
-    <h2 class="entry-card__title">GSPO — RL Training of LLMs</h2>
+    <h2 class="entry-card__title">GSPO · RL Training of LLMs</h2>
     <p class="entry-card__meta">MBZUAI, Abu Dhabi · 17 September 2025</p>
     <p>The history of reinforcement-learning algorithms for LLMs, up to and including GSPO.</p>
     <p class="entry-card__links">

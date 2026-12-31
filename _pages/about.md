@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: "Nikolai Rozanov"
-seo_title: "Nikolai Rozanov — LLM Agents & Reasoning"
+seo_title: "Nikolai Rozanov · LLM Agents & Reasoning"
 description: "CS PhD candidate at Imperial College London, supervised by Prof. Lucia Specia, researching LLM agents, reasoning, and evaluation. Previously co-founder and CTO of a London-based AI start-up."
 author_profile: true
 redirect_from: 
@@ -10,7 +10,7 @@ redirect_from:
 ---
 <!-- Bismillahi Rahmani Raheem -->
 
-I am a PhD candidate at [Imperial College London](https://www.imperial.ac.uk/computing), supervised by [Prof. Lucia Specia](https://profiles.imperial.ac.uk/l.specia), Professor of Natural Language Processing, and working in the [NLP group](https://nlp.doc.ic.ac.uk). I have also had the fortune to work with [Dr Marek Rei](https://marekrei.com). My research focuses on LLMs, LLM reasoning, and AI agents — in particular, whether true generalisation is possible.
+I am a PhD candidate at [Imperial College London](https://www.imperial.ac.uk/computing), supervised by [Prof. Lucia Specia](https://profiles.imperial.ac.uk/l.specia), Professor of Natural Language Processing, and working in the [NLP group](https://nlp.doc.ic.ac.uk). I have also had the fortune to work with [Dr Marek Rei](https://marekrei.com). My research focuses on LLMs, LLM reasoning, and AI agents, in particular whether true generalisation is possible.
 
 From August 2025 to April 2026, I worked with [Prof. Iryna Gurevych](https://mbzuai.ac.ae/study/faculty/iryna-gurevych/) and [Prof. Preslav Nakov](https://mbzuai.ac.ae/study/faculty/preslav-nakov/) at MBZUAI on [Robust KernelBench](https://github.com/ai-nikolai/robust_kernelbench). Previously, I was a Senior Research Scientist, CTO, and co-founder across several AI companies for eight years, leading R&D, research publications, and grants.
 
@@ -18,14 +18,14 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
 
 ## News & Updates
 
-- [**2026.12**] Released **[MoonOceans Agent](https://moonoceans.com)** (formerly SuperAgent) — a local-first desktop app for [mini-code-cli](https://github.com/ai-nikolai/mini-code-cli) with host-grouped sessions, dynamic SSH auth, session export and per-session settings.
+- [**2026.12**] Released **[MoonOceans Agent](https://moonoceans.com)**, a local-first desktop app for [mini-code-cli](https://github.com/ai-nikolai/mini-code-cli) with host-grouped sessions, dynamic SSH auth, session export and per-session settings.
 - [**2026.11**] Released two open-source projects: [**mini-code-cli**](https://github.com/ai-nikolai/mini-code-cli) and [**optimizer-agent**](https://github.com/ai-nikolai/optimizer-agent)
-- [**2026.10**] **Workshop @ EMNLP 2026** — Co-organised [**REALM 2**](https://realm-workshop.github.io) (Second Workshop for Research on Agent Language Models) in Budapest
+- [**2026.10**] **Workshop @ EMNLP 2026**: Co-organised [**REALM 2**](https://realm-workshop.github.io) (Second Workshop for Research on Agent Language Models) in Budapest
 - [**2026.06**] Organised the [Imperial Computing Conference](https://icc.doc.ic.ac.uk) (ICC 26)
-- [**2026.04**] **Workshop @ ICLR 2026** — Co-organised the [**ICBINB**](https://sites.google.com/view/icbinb-2026/home) workshop in Rio de Janeiro
+- [**2026.04**] **Workshop @ ICLR 2026**: Co-organised the [**ICBINB**](https://sites.google.com/view/icbinb-2026/home) workshop in Rio de Janeiro
 - [**2025.08**] Visiting Researcher at **MBZUAI** with [Prof. Iryna Gurevych](https://mbzuai.ac.ae/study/faculty/iryna-gurevych/) and [Prof. Preslav Nakov](https://mbzuai.ac.ae/study/faculty/preslav-nakov/) working on [**Robust KernelBench**](https://github.com/ai-nikolai/robust_kernelbench)
-- [**2025.07**] Paper: **StateAct** was presented at **REALM 2025 @ ACL 2025** — a new state-of-the-art [base LLM agent](https://arxiv.org/abs/2410.02810)
-- [**2024.11**] Paper: *IsoChronoMeter* was presented at **WMT 2024 @ EMNLP 2024** — a metric for evaluating isochronic translation
+- [**2025.07**] Paper: **StateAct** was presented at **REALM 2025 @ ACL 2025**: a new state-of-the-art [base LLM agent](https://arxiv.org/abs/2410.02810)
+- [**2024.11**] Paper: *IsoChronoMeter* was presented at **WMT 2024 @ EMNLP 2024**: a metric for evaluating isochronic translation
 - [**2024.07**] Organized the [Imperial Computing Conference](https://icc.doc.ic.ac.uk) as PhD Rep
 - [**2024.06**] Speaker at "The Podcast Show" 2024 on AI-powered dubbing at Rask AI
 - [**2023.10**] Started as PhD Candidate at Imperial College London
@@ -35,7 +35,7 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
 <div class="project-grid">
   <div class="project-card">
     <h3><a href="https://moonoceans.com">MoonOceans Agent</a></h3>
-    <p>A local-first desktop shell for mini-code — host-grouped sessions, dynamic SSH authentication, SSH session export to Local, streaming chat and per-session settings.</p>
+    <p>A local-first desktop shell for mini-code, with host-grouped sessions, dynamic SSH authentication, SSH session export to Local, streaming chat and per-session settings.</p>
     <div class="project-card__meta">Python · Desktop app · Local &amp; SSH agents</div>
     <div class="project-card__links">
       <a href="https://moonoceans.com">Website</a>
@@ -45,7 +45,7 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
   </div>
   <div class="project-card">
     <h3><a href="https://github.com/ai-nikolai/mini-code-cli">mini-code-cli</a></h3>
-    <p>A minimal coding-agent CLI for experimenting with LLM agents — plan mode, sub-agents, shell tools, skills, and session compaction, with one runtime dependency.</p>
+    <p>A minimal coding-agent CLI for experimenting with LLM agents: plan mode, sub-agents, shell tools, skills, and session compaction, with one runtime dependency.</p>
     <div class="project-card__meta">Python · CLI · LLM agents</div>
     <div class="project-card__links">
       <a href="https://github.com/ai-nikolai/mini-code-cli">GitHub</a>
@@ -108,12 +108,12 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
 
 ## Experience
 
-- **PhD Candidate, Imperial College London**, *London* (2023–Present)  
+- **PhD Candidate, Imperial College London**, *London* (2023-Present)  
   LLM agents, reasoning, and evaluation · Supervisor: Prof. Lucia Specia  
   Graduate Teaching Assistant across the Computing department (see [Service]({{ site.baseurl }}/service))  
   PhD Rep and conference organiser (ICC 24, ICC 25, ICC 26)
 
-- **Visiting Researcher, MBZUAI**, *Abu Dhabi* (2025–2026)  
+- **Visiting Researcher, MBZUAI**, *Abu Dhabi* (2025-2026)  
   Worked on LLM agents and reasoning for CUDA engineering via [Robust KernelBench](https://github.com/ai-nikolai/robust_kernelbench)  
   Gave talks and co-supervised MSc and PhD students and projects  
   Co-authored several papers
@@ -122,7 +122,7 @@ Fundamentally, I am interested in becoming a better person, understanding the Tr
   Led LLM-based machine translation and evaluation  
   Speaker at industry events (e.g., EMNLP, The Podcast Show)
 
-- **CTO & Co-Founder, Wluper Ltd.**, *London* (2017–2023)  
+- **CTO & Co-Founder, Wluper Ltd.**, *London* (2017-2023)  
   Built AI systems from scratch, led a team of 9, published 6 papers  
   Managed a £500K Innovate UK grant and partnerships with top research labs
 
@@ -144,7 +144,7 @@ See my **[CV]({{ site.baseurl }}/files/CV_Nikolai_Rozanov_2026.pdf)** for more d
 - **OpenAI Research Grant** (2024, 6 months)  
   Early Researcher Grant to develop LLM agents
 
-- **Forbes 30 Under 30** (European Technology) — for Wluper Ltd.
+- **Forbes 30 Under 30** (European Technology), for Wluper Ltd.
 
 - **NeurIPS Reviewer Award** (2024)
 
@@ -152,10 +152,10 @@ See my **[CV]({{ site.baseurl }}/files/CV_Nikolai_Rozanov_2026.pdf)** for more d
 
 ## Beyond Research
 
-- **Chess medalist** — Gold at BUCA Plate, and medals at various national and international tournaments
-- **Olympiads** — Regional Chemistry Olympiad (Bronze in Vienna), Regional Philosophy Olympiad (3rd Place in Vienna)
+- **Chess medalist**: Gold at BUCA Plate, and medals at various national and international tournaments
+- **Olympiads**: Regional Chemistry Olympiad (Bronze in Vienna), Regional Philosophy Olympiad (3rd Place in Vienna)
 - Built a **custom GPU rig** for deep learning + Linux sysadmin skills
-- **CUDA & GPU programming** — trained by [Prof. Mike Giles](https://people.maths.ox.ac.uk/gilesm/cuda/) at Oxford ([certificate]({{ site.baseurl }}/files/oxford_university_CUDA_certificate.pdf)) and by Imperial College London with NVIDIA ([multi-GPU certificate]({{ site.baseurl }}/files/nvidia_certificate_multi_gpu.pdf))
+- **CUDA & GPU programming**: trained by [Prof. Mike Giles](https://people.maths.ox.ac.uk/gilesm/cuda/) at Oxford ([certificate]({{ site.baseurl }}/files/oxford_university_CUDA_certificate.pdf)) and by Imperial College London with NVIDIA ([multi-GPU certificate]({{ site.baseurl }}/files/nvidia_certificate_multi_gpu.pdf))
 - Multilingual: German (native), English (fluent), Russian (fluent), French and Latin (basic)
 - Passionate about **ice hockey**, **sailing**, and **swimming**
 

@@ -15,9 +15,9 @@ Selected open-source tools and research code I build and maintain.
     <div class="project-item__body">
       <h2><a href="https://moonoceans.com">MoonOceans Agent</a></h2>
       <p class="project-item__tag">Python · Desktop app · Local &amp; SSH agents · v0.2.2</p>
-      <p><strong>MoonOceans Agent</strong> (formerly SuperAgent) is a local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command — zero required Python dependencies. Docs and downloads live at <a href="https://moonoceans.com">moonoceans.com</a>.</p>
+      <p><strong>MoonOceans Agent</strong> is a local-first desktop shell for mini-code. Native macOS window, host-grouped sessions with SSH export to Local, dynamic SSH password/2FA prompts, streaming chat, per-session settings, sticky model providers, a theme picker, and a single-file command, with zero required Python dependencies. Docs and downloads live at <a href="https://moonoceans.com">moonoceans.com</a>.</p>
       <div class="app-downloads" data-app-downloads>
-        <span class="app-downloads__label">Download the desktop app — v0.2.2</span>
+        <span class="app-downloads__label">Download the desktop app · v0.2.2</span>
         <div class="app-downloads__fallback">
           <p class="project-item__links">
             <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/download/v0.2.2/MoonOceans-0.2.2-macos-arm64.dmg" rel="noopener">macOS (Apple silicon)</a>
@@ -85,7 +85,7 @@ Selected open-source tools and research code I build and maintain.
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/mini-code-cli">mini-code-cli</a></h2>
       <p class="project-item__tag">Python · CLI · LLM agents</p>
-      <p>A minimal coding-agent CLI for experimenting with LLM agents. No bloat, no telemetry — plan mode, sub-agents, shell tools, skills, session compaction, and a single runtime dependency.</p>
+      <p>A minimal coding-agent CLI for experimenting with LLM agents. No bloat, no telemetry: plan mode, sub-agents, shell tools, skills, session compaction, and a single runtime dependency.</p>
       <p class="project-item__links">
         <a href="https://github.com/ai-nikolai/mini-code-cli">GitHub</a>
         <a href="https://pypi.org/project/mini-code-cli/">PyPI</a>
@@ -95,7 +95,7 @@ Selected open-source tools and research code I build and maintain.
 
   <article class="project-item">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/optimizer-agent.svg" alt="Diagram: the Optimizer Agent loop — Prompt, LLM agent, Evaluator, Selection, with the best candidates feeding the next generation" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/optimizer-agent.svg" alt="Chart: score rising across generations on three independent islands, whose best candidates become the next prompt" loading="lazy">
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/optimizer-agent">optimizer-agent</a></h2>
@@ -109,7 +109,7 @@ Selected open-source tools and research code I build and maintain.
 
   <article class="project-item">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/robust-kernelbench.svg" alt="Diagram: the Robust KernelBench pipeline — Inference, Compile, Evaluate, Analysis" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/robust-kernelbench.svg" alt="Diagram: the Robust KernelBench pipeline of Inference, Compile, Evaluate and Analysis, with the silent failures it catches" loading="lazy">
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/robust_kernelbench">robust_kernelbench</a></h2>
@@ -124,7 +124,7 @@ Selected open-source tools and research code I build and maintain.
 
   <article class="project-item">
     <div class="project-item__media">
-      <img src="{{ site.baseurl }}/images/projects/stateact.svg" alt="Diagram: the StateAct loop — Observation, State, Self-prompt, Action, repeating each step" loading="lazy">
+      <img src="{{ site.baseurl }}/images/projects/stateact.svg" alt="Diagram: the StateAct loop of Observation, State, Self-prompt and Action, with the state chain carried forward" loading="lazy">
     </div>
     <div class="project-item__body">
       <h2><a href="https://github.com/ai-nikolai/StateAct">StateAct</a></h2>

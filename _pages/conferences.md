@@ -23,7 +23,7 @@ permalink: /conferences
   </article>
 
   <article class="entry-card">
-    <h2 class="entry-card__title">ICC 26 — Imperial Computing Conference</h2>
+    <h2 class="entry-card__title">ICC 26 · Imperial Computing Conference</h2>
     <p class="entry-card__meta">Imperial College London · June 2026</p>
     <p class="entry-card__links">
       <span>Organiser</span>
@@ -41,7 +41,7 @@ permalink: /conferences
   </article>
 
   <article class="entry-card">
-    <h2 class="entry-card__title">ICC 25 — Imperial Computing Conference</h2>
+    <h2 class="entry-card__title">ICC 25 · Imperial Computing Conference</h2>
     <p class="entry-card__meta">Imperial College London · June 2025</p>
     <p class="entry-card__links">
       <span>Organiser</span>
@@ -50,7 +50,7 @@ permalink: /conferences
   </article>
 
   <article class="entry-card">
-    <h2 class="entry-card__title">ICC 24 — Imperial Computing Conference</h2>
+    <h2 class="entry-card__title">ICC 24 · Imperial Computing Conference</h2>
     <p class="entry-card__meta">Imperial College London · June 2024</p>
     <p class="entry-card__links">
       <span>Organiser</span>
