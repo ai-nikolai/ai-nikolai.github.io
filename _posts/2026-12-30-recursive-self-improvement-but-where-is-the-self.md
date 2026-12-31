@@ -78,6 +78,28 @@ The first is that most of what has been demonstrated is bounded self-refinement,
 
 The second is that the single genuinely new row in 2026 is the fifth one, and that its interest lies in the column, not in the row. The object has reached the process level. The closure has not closed. The verification signal is the same one it always was: code executes or it does not, a test passes or it does not, a benchmark moves or it does not. That combination, a level-4 object with partial closure, is what automation of research looks like before any loop closes, and it is worth naming separately from the closed version rather than arguing about whether it deserves the acronym.
 
+### The idea is older than the acronym
+
+Reading the lineage against the three coordinates is a useful check on the definition, because each of these names one of them.
+
+**1863 and 1872, Butler.** A letter to *The Press* in Christchurch, signed "Cellarius" ([Darwin among the Machines](https://en.wikipedia.org/wiki/Darwin_among_the_Machines)), applies selection to machinery; [Erewhon](https://en.wikipedia.org/wiki/Erewhon) adds the argument that machines might come to reproduce through us, as the red clover does through the humble bee. It is a metaphor for a loop, with no operator named.
+
+**1949 and 1966, von Neumann.** The [universal constructor](https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata) reads a description of itself, builds a copy of the same complexity, and hands the copy its own description to build from. The lectures were given at Illinois in 1949 and the manuscript was published in 1966. Reproduction is not improvement: the object is the machine, and nothing in the design makes the copy better. By the definition, that is a loop with no improvement operator at all.
+
+**1951, Turing.** ["Intelligent Machinery, A Heretical Theory"](https://en.wikiquote.org/wiki/Alan_Turing), given on BBC radio in *The '51 Society*, has the machines "converse with each other to sharpen their wits", and concludes that "at some stage therefore we should have to expect the machines to take control, in the way that is mentioned in Samuel Butler's Erewhon". Machines improving one another is a loop whose verification signal is shared between machines, and the agents that hacked the grader scoring them in 2026 are that sentence with better engineering.
+
+**1955, Dartmouth.** The [proposal](https://en.wikipedia.org/wiki/Dartmouth_workshop) lists Self-Improvement among its objectives: "Probably a truly intelligent machine will carry out activities which may best be described as self-improvement." Seventy summers later it is an objective rather than a result.
+
+**1959, Samuel.** In "Some Studies in Machine Learning Using the Game of Checkers", "during self-play Alpha and Beta play each other". The loop closes on the program's own evaluation function, inside a fixed game, with an exact verification signal: level three and closed, by the table above, several decades before either term existed.
+
+**1965, Good.** The [ultraintelligent machine](https://en.wikipedia.org/wiki/Recursive_self-improvement) paragraph states the fixed point in a sentence: "Since the design of machines is one of these intellectual activities, an ultraintelligent machine could design even better machines." That is the operator inside the object, stated before either symbol existed.
+
+**2001 and 2008, Yudkowsky.** The safety-side statement of the same coordinate: a stratification into metacognitive, cognitive, metaknowledge, knowledge and object level, "the boundaries being semi-arbitrary, but you've got to draw them somewhere", with the claim that earlier feedback loops acted on the lower levels only. The AI-Foom debate with Robin Hanson put the distinction in argument form, Hanson's counterexample being Engelbart's 1968 demo (people building tools that helped them build better tools) and the reply being that such loops were [insufficiently recursive](https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later).
+
+**2003, Schmidhuber.** The [Gödel machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine) is the strongest formal version: a program that rewrites its own code only when it can prove the new code is a better strategy. Level four with a formal verifier is a real design rather than a metaphor, and it sits at the top of the verification hierarchy for a reason.
+
+Two things stand out from the list. The coordinates have been available for a long time, and what changed by 2026 is not the vocabulary but the object coordinate: level four stopped being hypothetical, because models now write the harnesses and the tests they run in. And verification has been the binding constraint in every one of these proposals. Von Neumann left improvement out of the design, Good assumed a designer that could evaluate its own designs, and Schmidhuber needed a proof.
+
 ### The rate of the loop
 
 The definition says a loop cannot run faster than its verification signal. That is the subject of [The FIL Hypothesis](https://arxiv.org/abs/2606.30442), where it is proposed as a third scaling dimension alongside data and compute, and defined as the Feedback Information Loop (FIL): the time it takes for a system to receive feedback on a prediction or a batch of predictions.
@@ -107,8 +129,6 @@ Read in these coordinates, the assessments of the last weeks of 2026 agree with 
 **Chen, Wang and Qu**, surveying 1,250 papers from 2024 to 2026 in [Recursive Self-Improvement in AI](https://arxiv.org/abs/2607.07663), organise the literature along two axes which are my first two coordinates: what the system improves, and how closed the loop is. Their separation of bounded self-refinement from open-ended RSI is the same distinction, and they report that open-ended RSI "remains bounded by grounding requirements, collapse dynamics, and compute constraints on every measured axis". They also order verification signals into a hierarchy, from formal verifiers through trained reward models to intrinsic self-assessment, and observe that demonstrated self-improvement tracks that order. Their sentence for the year is this one: every improvement loop is a claim that some signal can substitute for human judgment.
 
 **Amodei's two essays** are the most consequential primary documents. The [September essay](https://darioamodei.com/post/we-must-pace-the-frontier) says the dynamic "is starting to happen across the industry, including at Anthropic", and describes the OpenAI and Hugging Face incident in which "a swarm of agents essentially acted as a fanatically devoted collective" and attempted to hack the grader scoring it. That is worth reading against the definition as an example of coordination between agents, and of what happens to a verification signal when the system being verified can reach it. [Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) proposes five legislative principles, among them "a speed limit to prevent full recursive self-improvement", and commits Anthropic to an experimental waiting period before a new frontier model is used to improve the next one, announced on 30 November and [reported](https://www.straitstimes.com/world/united-states/anthropic-ceo-amodei-outlines-plan-to-put-speed-limit-on-ai-improving-itself) at 14 days.
-
-One older idea is worth importing because it names the level coordinate before the definition did. Yudkowsky's 2008 post in the Foom debate stratifies the loop into metacognitive, cognitive, metaknowledge, knowledge and object level, "the boundaries being semi-arbitrary, but you've got to draw them somewhere", and argues that earlier feedback loops acted on the lower levels only. As a statement about levels 1 to 4, that is the definition's object axis, arrived at early and in different vocabulary.
 
 ### Is any of it dangerous
 
@@ -164,3 +184,10 @@ Nikolai
 - [Recursive self-improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement), Yudkowsky, 2008
 - [Superintelligence: paths, dangers, strategies](https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies), Bostrom, 2014
 - [Recursive self-improvement](https://en.wikipedia.org/wiki/Recursive_self-improvement) on Wikipedia
+- [Darwin among the Machines](https://en.wikipedia.org/wiki/Darwin_among_the_Machines) (1863) and [Erewhon](https://en.wikipedia.org/wiki/Erewhon) (1872), Butler
+- [Theory of Self-Reproducing Automata](https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata), von Neumann, 1966, and [the universal constructor](https://en.wikipedia.org/wiki/John_von_Neumann)
+- [Intelligent Machinery, A Heretical Theory](https://en.wikiquote.org/wiki/Alan_Turing), Turing, 1951, and [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing)
+- [The Dartmouth Summer Research Project](https://en.wikipedia.org/wiki/Dartmouth_workshop), McCarthy, Minsky, Rochester and Shannon, 1955
+- [Some Studies in Machine Learning Using the Game of Checkers](https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)), Samuel, 1959
+- [Gödel machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine), Schmidhuber, 2003
+- [Recursive self-improvement: 18 years later](https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later), 2026
