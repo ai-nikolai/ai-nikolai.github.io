@@ -1,9 +1,9 @@
 ---
 layout: single
-title: "Recursive Self-Improvement, but where is the self?"
+title: "The FIL Hypothesis: RSI or no RSI"
 date: 2026-12-30
 permalink: /blog/recursive-self-improvement-but-where-is-the-self/
-excerpt: "A definition of recursive self-improvement that separates what can be measured from what can only be feared."
+excerpt: "RSI or no RSI is settled by the Feedback Information Loop: a definition, a six-condition checklist for claims, a four-field reporting protocol, and a token-matched test in slow-FIL domains."
 categories: writing
 tags:
   - recursive self-improvement
@@ -26,7 +26,9 @@ Recursive self-improvement, or RSI, is currently used for at least four distinct
 
 These are different objects of study. They are measured differently, they have different evidence, and they imply different conclusions. An argument that moves between them is not an argument, and a good deal of the current dispute is of exactly that kind.
 
-So this post sets out one definition, and then uses it: on the cases people usually mean, on the arithmetic of how fast a loop can run, and on what was published in 2026.
+So the question in the title, RSI or no RSI, is a question about which of these four is meant, and about what would have to be true for the strongest of them to hold. This post sets out one definition, and then uses it: on the cases people usually mean, on the arithmetic of how fast a loop can run, on what was published in 2026, and on a token-matched experiment in a slow-FIL domain.
+
+A position paper of the same name, *The FIL Hypothesis: RSI or No RSI*, is under review; this post is its longer and less formal companion, and it also carries the protocol the paper proposes.
 
 ### The definition
 
@@ -138,23 +140,60 @@ The term p(doom) is shorthand for a subjective probability of a catastrophic out
 
 What the definition does is make one part of that debate tractable. "Is a loop closed at level 4?" is a question about the world and can be attacked with evidence: level, closure and verification strength are all observable, and the 2026 reports show them being observed. "What follows if it closes?" is a question about consequences, and cannot be settled by measurement. Conflating the two is why the disagreement is loud and unproductive: the mechanism can be measured, the outcome cannot, and the measurement is the part where progress is currently possible.
 
-### What would count as evidence
+### The RSI claim checklist
 
-If the definition is right, its value is that it makes a claim of RSI either supported or unsupported. For a claim at level 4 to be credible I would want all of the following, and it is instructive to see what the year's reports do and do not supply.
+If the definition is right, its value is that it makes a claim of RSI either supported or unsupported. For a claim at level four to be credible I would want all six of the following. The right-hand column is what the 2026 record supplies.
 
-**The object contains the operator.** Evidence that the system changes its own improvement machinery, not only its behaviour or its weights. Partly satisfied in 2026, according to the labs' own reporting on code and harnesses.
+| Condition | What it asks | 2026 |
+|---|---|---|
+| The object contains the operator | The system changes its own improvement machinery, not only its behaviour or its weights | Partly, per the labs |
+| The closure is real | No human at the proposal, verification, selection or direction step | Not satisfied |
+| The verifier is not self-supplied | A formal verifier or an external test, not the system's own assessment | Mixed; absent for the direction step |
+| The loop turns over | The FIL is short enough that a step completes in a time the loop can afford | Only in short-FIL domains |
+| The gain generalises | Improvement on tasks not represented in the verification signal | Not demonstrated |
+| It is checkable from outside | Public or auditable evidence rather than internal deployment | Not satisfied |
 
-**The closure is real.** No human at the proposal, verification or selection step, including the choice of what to attempt. Not satisfied: the FRI summary is that humans still supply most of the research judgment, and RAND's second sentence says the same about agenda setting and design.
+No published system satisfies all six. Several satisfy the first and the fourth, and none satisfies the second: humans still supply most of the research judgment, and no disclosed system sets its own research agenda or designs its own successors. The same six conditions are Table 1 of the position paper.
 
-**The verifier is not self-supplied.** A formal verifier or an external test, not the system's own assessment. Mixed: strong where execution or tests decide, absent for the direction step. The grader in the OpenAI and Hugging Face incident is an example of why this condition needs stating rather than assuming.
+### What the budget buys in a slow-FIL domain
 
-**The loop turns over.** The FIL is short enough that a step completes in a time the loop can afford. Satisfied in the short-FIL domains, which is where the automation went.
+A position that cannot be tested is not worth much, so the paper reports the comparison it implies. Give iteration and sampling the same budget of tokens, and see what the budget buys. Two slow-FIL benchmarks, one model (Qwen3-Coder-30B-A3B-Instruct), twenty to thirty million tokens per row, and Best-of-N as the control that spends the same budget with no feedback.
 
-**The gain generalises.** Improvement on tasks not represented in the verification signal. Not demonstrated in the 2026 reports, and by construction not demonstrable from inside a benchmark.
+| KernelBench level 1 (100 tasks) | Valid | Median | fast@1 | Tokens |
+|---|---|---|---|---|
+| Best-of-N, no feedback | 41 | 0.313 | 10 | 19.8M |
+| Recursive | 35 | 0.737 | 11 | 19.5M |
+| Recursive + debug | 36 | 0.418 | 8 | 21.7M |
+| Advanced | 38 | 0.691 | 10 | 22.3M |
+| Advanced + debug | 43 | 0.708 | 12 | 17.8M |
+| OpenEvolve | 89 | 0.983 | 32 | 19.0M |
+| OpenEvolve with a CUDA gate | 5 | 1.001 | 3 | 20.6M |
 
-**It is checkable from outside.** Public or auditable evidence rather than internal deployment. Not satisfied, and this is the AISI point about internal models: a loop which closed inside a company would not necessarily be visible.
+| AlgoTune (154 tasks) | Valid | Median | fast@1 | Tokens |
+|---|---|---|---|---|
+| Best-of-N, no feedback | 72 | 1.008 | 38 | 28.0M |
+| Recursive | 116 | 1.000 | 58 | 30.8M |
+| Recursive + debug | 94 | 1.013 | 52 | 32.5M |
+| Advanced | 119 | 0.998 | 58 | 51.4M |
+| Advanced + debug | 114 | 1.001 | 58 | 42.3M |
+| OpenEvolve | 138 | 0.993 | 61 | 27.9M |
 
-No published system satisfies all six. Several satisfy the first and the fourth, and none satisfies the second. If a reader wants a single sentence to hold onto, that is it.
+Three readings, and they are mixed in a way that supports a position rather than a side. Feedback buys validity, not speed-ups: on AlgoTune iteration moves valid solutions from 72 to 116 and fast@1 from 38 to 58, while on KernelBench sampling yields more valid solutions than iteration (41 against 35) and iteration yields a better median (0.737 against 0.313) although fast@1 barely moves (10 against 11). The verifier is the expensive part: twenty to thirty million tokens buy on the order of a hundred valid KernelBench solutions, and the failures are dominated by incorrect and compile errors rather than crashes, which is verification rejecting candidates rather than the agent failing to write code. And constraints are a sharp instrument: requiring a CUDA kernel collapses OpenEvolve from 89 valid to 5, while the softer debug feedback helps one row and hurts another.
+
+That is the honest state of the method I would like to be stronger than it is. Inductive biases are a real lever in a slow-FIL domain, and as implemented they are a weak and unstable one.
+
+### The protocol
+
+Four fields, reported next to any capability number, are enough to make a result interpretable across domains.
+
+| Field | What to report | Example |
+|---|---|---|
+| Verification latency | Time from candidate to verification signal, per iteration | under a second for a unit test; seconds to minutes for a kernel run; hours to weeks for an assay |
+| Verifier strength | Rung on the hierarchy: formal, executable, learned, human, self | executable, compiler and timing |
+| Closure | Which steps a human performed: proposal, verification, selection, direction | direction, selection |
+| Verification budget | Iterations, verifier calls and tokens spent to reach the number | 20M tokens, 9,200 calls |
+
+Most results report a score and a token count. The same numbers become comparable across domains only when the verification budget is reported too. Reporting these four fields would make three things possible: a per-domain FIL table, which would show where automation is cheap and where it is not; comparisons at matched verification budgets rather than matched tokens; and a public measure of automation that is distinct from a claim of closure, which is what the policy documents actually need.
 
 ### Where the self is
 
@@ -162,18 +201,20 @@ The definition leaves one part of the loop uncovered, and it is the part the wor
 
 Everything the loop can check, it can eventually improve: behaviour, policy, the evaluator, and the machinery of proposal and test. What it cannot check is which direction is worth taking. The survey calls this the *prior* problem and notes that it does not index into the verification hierarchy at all, and the FRI evidence is that this is exactly the step where the human still sits. It is not a verification problem, and no improvement in verification strength or loop latency turns it into one.
 
-So my answer to the question in the title is not the dramatic one. The self in self-improvement is not a ghost in the weights. It is a position in a loop: the part that decides what deserves to be tried, and that no verifier the loop contains can check. As the loops get better at everything downstream of that decision, the decision itself becomes the scarce input rather than a bottleneck to be automated away. If the FIL is long, that input matters more and not less, since the way to progress without verification budget is better priors.
+So my answer to RSI or no RSI is not the dramatic one: it is a measurement, not a forecast. The self in self-improvement is not a ghost in the weights. It is a position in a loop: the part that decides what deserves to be tried, and that no verifier the loop contains can check. As the loops get better at everything downstream of that decision, the decision itself becomes the scarce input rather than a bottleneck to be automated away. If the FIL is long, that input matters more and not less, since the way to progress without verification budget is better priors.
 
 Which suggests a different place to look for the next few years than the one everyone is watching. The measurement to build is not only of how much of the loop has closed, but of the quality of the priors that are steering it, because those are what the loop will be judged on and the only part of it that is not, in the end, a question about verification.
 
 Nikolai
 
-*P.s. Two things to read: the survey, for the coordinates and the literature behind them, and the FIL Hypothesis, for why the loop has a speed limit.*
+*P.s. Two things to read: the survey, for the coordinates and the literature behind them, and the FIL Hypothesis, for why the loop has a speed limit. And one thing to do: the protocol is four fields, and you can report them from tomorrow.*
 
 ---
 
 ### References
 
+- *The FIL Hypothesis: RSI or No RSI*, position paper, ICML 2027 submission, under review
+- [The token-matched comparison](https://github.com/ai-nikolai/optimizer-agent), optimizer-agent experiments and analysis scripts
 - [Recursive self-improvement in AI: from bounded self-refinement to autonomous research loops](https://arxiv.org/abs/2607.07663), Chen, Wang and Qu, 2026
 - [The FIL Hypothesis: inductive biases help with kernel engineering](https://arxiv.org/abs/2606.30442), Rozanov, Dutta, Nakov and Gurevych, 2026
 - [Recursive self-improvement and the pace of AI progress](https://www.anthropic.com/research/working-papers/2026-04), Jones, Hermle, Jones, Korinek, Tonetti and McCrory, The Anthropic Institute Working Paper 2026-04, 10 December 2026
@@ -191,3 +232,5 @@ Nikolai
 - [Some Studies in Machine Learning Using the Game of Checkers](https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)), Samuel, 1959
 - [Gödel machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine), Schmidhuber, 2003
 - [Recursive self-improvement: 18 years later](https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later), 2026
+- [An investigation of the NeurIPS and ICML 2025 position tracks](https://arxiv.org/abs/2608.16894), Yang, Li and Liu, 2026
+- [Position: truly self-improving agents require intrinsic metacognitive learning](https://arxiv.org/abs/2506.05109), Liu and van der Schaar, 2025
