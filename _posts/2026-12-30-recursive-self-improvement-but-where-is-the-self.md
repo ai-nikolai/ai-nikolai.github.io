@@ -199,8 +199,6 @@ The ordering is what the position predicts. Where the loop is short, iteration p
 
 The verifier is the expensive part: on KernelBench an iteration spends 9,020 tokens and 153 seconds, where AlgoTune spends 21,682 tokens in 89 seconds. Failures are dominated by incorrect and compile errors rather than crashes, which is verification rejecting candidates rather than the agent failing to write code. And constraints are a sharp instrument: requiring a CUDA kernel collapses OpenEvolve from 89 valid to 5, while the softer debug feedback helps one row and hurts another.
 
-That is the honest state of the method I would like to be stronger than it is. Inductive biases are a real lever in the slower domain, and as implemented they are a weak and unstable one.
-
 ### The objections
 
 A position is only as good as the strongest reason against it, and the paper takes five in turn. They are worth having here too.
