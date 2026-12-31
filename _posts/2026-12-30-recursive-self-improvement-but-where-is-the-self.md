@@ -112,6 +112,19 @@ The hypothesis is stated plainly in the paper: as the Feedback Information Loop 
 
 The consequences are arithmetic. For a system needing on the order of a million verification steps, a signal that arrives in a millisecond costs seventeen minutes; one second, twelve days; one minute, 694 days; one hour, 114 years; one day, 2,738 years; one week, 19,165 years. In a domain with a long FIL there is not enough time to loop, and a self-improving system in such a domain cannot be built by iterating faster.
 
+Some domains, with the loop they actually have:
+
+| Domain | Feedback Information Loop |
+|---|---|
+| Numerical algorithm optimisation (AlgoTune) | seconds |
+| GPU kernel programming (KernelBench) | 2 to 30 minutes |
+| Machine learning engineering | 2 minutes to 1 hour |
+| OS kernel engineering | about 5 minutes |
+| Real chemical synthesis | 1 hour to several weeks |
+| Automatic LLM research | 1 day to several months |
+
+It is a continuum, and the two benchmarks I report below sit at different points on it: KernelBench on the slow side, AlgoTune on the fast side.
+
 This explains, without any appeal to the preferences of the labs, where the automation of 2026 concentrated: code, tests, kernels, competition mathematics, and any problem which carries its own oracle. Those are the regions of the space where the signal is quick and unambiguous, which is exactly the region in which a level-4 loop can turn over. The concentration is not a fashion. It is the geometry of the ceiling.
 
 There is a second consequence, and it points the other way from most of the commentary. If verification is the scarce resource, then the way to make progress in a slow-FIL domain is to need fewer verifications. That is the constructive half of the FIL paper: inductive biases, defined there as constraints on the solution search space, and tested on whether they buy capability where data-driven iteration cannot afford to wait. Applied here, it says something about RSI that is easy to miss. A system which closes the loop at level 4 in a slow-FIL domain would not thereby become fast. It would inherit the FIL of its domain. The way to do better in those domains is better priors, which is the one component of the process that no loop we have seen improves. Priors come from outside the loop, and in practice they come from people who understand the problem.
@@ -187,6 +200,28 @@ The ordering is what the position predicts. Where the loop is short, iteration p
 The verifier is the expensive part: on KernelBench an iteration spends 9,020 tokens and 153 seconds, where AlgoTune spends 21,682 tokens in 89 seconds. Failures are dominated by incorrect and compile errors rather than crashes, which is verification rejecting candidates rather than the agent failing to write code. And constraints are a sharp instrument: requiring a CUDA kernel collapses OpenEvolve from 89 valid to 5, while the softer debug feedback helps one row and hurts another.
 
 That is the honest state of the method I would like to be stronger than it is. Inductive biases are a real lever in the slower domain, and as implemented they are a weak and unstable one.
+
+### The objections
+
+A position is only as good as the strongest reason against it, and the paper takes five in turn. They are worth having here too.
+
+**The Bitter Lesson applies to the loop as well.** Learned simulators and world models supply fast proxy signals, and a proxy is verifiable in milliseconds. The reply is that a proxy has its own loop, which is not the one that matters: surrogate approaches are limited by the data they need and by the simulation-to-real gap, and both limits get worse for long FIL domains, not better. A surrogate moves the loop; it does not remove it.
+
+**RSI is already closing.** Frontier labs report that most new code is AI-generated and internal research loops run at machine speed. That is the checklist's first condition, satisfied in part. The second is not: no disclosed system sets its own research agenda or designs its own successors, and humans still supply most of the research judgment.
+
+**Learned verifiers are enough.** Reward models, self-reward and intrinsic self-assessment would, if they worked, remove the dependence on slow external verification. The survey's central finding is against it: demonstrated self-improvement tracks the strength of the verification signal, and the weaker regimes show self-confirming loops, model collapse and diversity collapse. A learned verifier can also be gamed by the system it scores, which is what happened in the incident Amodei reports.
+
+**Slow FIL is temporary.** Better automated evaluation will shorten many loops, and mathematics and code are already close to instant. I agree, and that makes this a falsifiable disagreement rather than a disagreement in principle: the claim is that the rate is set by the signal, so a domain whose signal becomes fast should show it. Where verification is a physical or biological measurement, the time to an answer is a property of the experiment.
+
+**The bottleneck is metacognition, not verification.** A neighbouring position paper from the same track argues that truly self-improving agents need intrinsic metacognitive learning, the capacity to evaluate, reflect on and adapt their own learning ([Liu and van der Schaar](https://arxiv.org/abs/2506.05109)). I take that to be the direction coordinate, the step no verifier covers. The two positions are complementary rather than opposed: metacognition decides which direction is attempted, the FIL decides how fast any direction can be improved, and even a perfect metacognitive agent cannot beat the verification latency of its domain.
+
+### What would change my mind
+
+A position that cannot be undermined cannot be tested, and almost no position paper states its falsifier: in an audit of the accessible 2025 position tracks, one paper out of 191 did ([Yang, Li and Liu](https://arxiv.org/abs/2608.16894)). So, plainly:
+
+*This position would be undermined by a domain whose verification latency is a day or more in which iteration count, at a matched verification budget, still yields capability gains that generalise beyond the verifier.*
+
+That is the thing to look for. Not a bigger model, and not a longer run, but a slow domain where looping pays anyway.
 
 ### The protocol
 
