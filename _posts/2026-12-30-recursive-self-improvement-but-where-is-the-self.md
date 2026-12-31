@@ -3,7 +3,7 @@ layout: single
 title: "Recursive Self-Improvement, but where is the self?"
 date: 2026-12-30
 permalink: /blog/recursive-self-improvement-but-where-is-the-self/
-excerpt: "Throughout 2026 the acronym RSI was everywhere. Here is the hundred and sixty year history it rests on, what this year's evidence actually showed, and why every self-improvement loop is bounded by the signal it can verify."
+excerpt: "A definition of recursive self-improvement that separates what can be measured from what can only be feared."
 categories: writing
 tags:
   - recursive self-improvement
@@ -12,172 +12,153 @@ tags:
   - LLMs
 author_profile: true
 read_time: true
+hidden: true
 ---
 
-Seven years ago, in this blog, I asked where the intelligence was in conversational AI. My answer then was that most of it was what I called Turing exhaustiveness: a bespoke rule for every eventuality, an intent for every sentence, and an average on a benchmark to prove that it worked.
+In 2019 I wrote that conversational AI was Turing exhaustive: a rule for every eventuality, an average on a benchmark to certify it, and very little understanding in between. The word I want to examine now is of the same kind and asks for the same treatment. What is actually there, once the label is set aside?
 
-In 2026 the question came back wearing a new acronym. RSI. Recursive self-improvement. It was in every lab blog, every policy paper, every podcast, and, judging by the mood on the internet, in a fair number of fairy tales recently told to small children in San Francisco. Depending on who you ask, RSI is either the thing that is already happening to us, or the thing that will end us, or a rebranding of machine learning with a larger marketing budget.
+Recursive self-improvement, or RSI, is currently used for at least four distinct claims:
 
-I want to ask the same question as before, only sharper. Not *where is the intelligence*, but *where is the self*.
+1. that a system improves its own outputs, as when a model critiques and rewrites an answer;
+2. that a system is trained on material it generated, as in synthetic data or self-play;
+3. that a system performs a substantial part of the work of building its successor;
+4. that a system builds its successor with no human involvement, and faster than we can follow.
 
-### Three camps and no agreed definition
+These are different objects of study. They are measured differently, they have different evidence, and they imply different conclusions. An argument that moves between them is not an argument, and a good deal of the current dispute is of exactly that kind.
 
-A working definition first. Recursive self-improvement is a process in which a system improves the way it improves itself. It does not merely get better at a task. It gets better at the process by which it gets better at tasks, and the next round of improvement is more effective because of the first.
+So this post sets out one definition, and then uses it: on the cases people usually mean, on the arithmetic of how fast a loop can run, and on what was published in 2026.
 
-The three camps, roughly:
+### The definition
 
-**The doomers.** Eliezer Yudkowsky has been writing about this since at least 2001, and published a post titled [Recursive Self-Improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement) in 2008 during the AI-Foom debate with Robin Hanson. In this telling the loop closes, closes quickly, and ends badly. This is the purest form of p(doom).
+An improvement loop has five parts:
 
-**The labs.** Dario Amodei wrote in September 2026 that "this dynamic is called recursive self-improvement, and it is starting to happen across the industry, including at Anthropic". Which sounds like agreement with the first camp until you read the next paragraph, where he distinguishes what is happening now from what he calls "full RSI", and proposes to slow the latter down.
+- a system S;
+- an improvement operator A, which proposes or performs changes to S;
+- the **object** O, the part of S which A is allowed to change;
+- a **verification signal** V, which maps a candidate change to a judgement;
+- the **closure** C, the subset of the loop's steps which are performed without a human.
 
-**The sceptics.** A third group insists the word should be reserved for a fully self-improving system, which we have not seen, and that everything currently described as RSI is ordinary machine learning with better packaging.
+One step of the loop is S<sub>t+1</sub> = A(S<sub>t</sub>, V).
 
-The three camps are not really arguing about the world. They are arguing about a definition, which is usually what a field does while it is waiting for a measurement.
+The object has four levels, and the definition turns on which one the operator is allowed to touch:
 
-### One hundred and sixty three years of machines improving machines
+1. **behaviour**: the outputs of a fixed model at inference time;
+2. **policy**: the parameters, updated by training;
+3. **evaluator**: the signal, scorer or rubric which decides what counts as better;
+4. **process**: the operator itself, meaning the machinery that proposes, tests and selects changes.
 
-The ideas behind RSI are older than the acronym, older than the computer, and older than the word robot.
+**Definition.** An improvement loop is *recursive* when the improvement operator is part of the object it improves: when A is contained in O. If A is fixed, the loop is bounded self-refinement, however capable the system.
 
-**1863 and 1872.** On 13 June 1863 a young English writer named Samuel Butler published a letter to the editor in *The Press* in Christchurch, signed "Cellarius", titled [Darwin among the Machines](https://en.wikipedia.org/wiki/Darwin_among_the_Machines). He suggested applying Darwin's theory to machinery: machines were evolving faster than living organisms and were becoming dependent on us, as we were on them. How could a machine reproduce without us? In his 1872 novel [Erewhon](https://en.wikipedia.org/wiki/Erewhon) he answered with an analogy. Red clover depends on humble bees for reproduction, and nobody concludes that clover has no reproductive system. What if humans occupy a similar position in the evolution of machines?
+Three properties follow, and they are the reason to bother with a definition at all.
 
-**The 1940s and 1950s.** While computers still filled rooms, [John von Neumann](https://en.wikipedia.org/wiki/John_von_Neumann) designed a machine that could build another machine from a description of its own structure. A constructor, a copier and a controller, plus instructions for building all three. The copier makes two copies of the instructions, including instructions for the copier itself. The controller directs the constructor to build a new machine from it, and hands the spare copy to the offspring. He presented this in lectures at Illinois in 1949; the manuscript was published posthumously in 1966 as [Theory of Self-Reproducing Automata](https://en.wikipedia.org/wiki/Theory_of_Self-Reproducing_Automata). His conclusion is worth keeping: a machine could, in principle, produce a machine of its own complexity, but whether the offspring would be *more intelligent* was a separate problem.
+Recursiveness is a property of the loop, not of the system's strength. A modest system whose operator improves itself is recursive. A frontier model which revises its own outputs is not.
 
-**1951.** In a BBC radio discussion, [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) gave a talk titled "Intelligent Machinery, A Heretical Theory":
+The property is not binary. It has a *level*, from the object; a *degree*, from the closure; and a *quality*, from the verification signal. Most disputes dissolve into a statement about which of the three is meant.
 
-> It seems probable that once the machine thinking method had started, it would not take long to outstrip our feeble powers. There would be no question of the machines dying, and they would be able to converse with each other to sharpen their wits. At some stage therefore we should have to expect the machines to take control, in the way that is mentioned in Samuel Butler's "Erewhon".
->
-> Alan Turing, 1951
+Last, it is testable, and in a specific direction. A loop cannot run faster than the signal it receives, so recursive improvement should appear first where V is strong and quick. That gives a prediction rather than a worry, and the section on the Feedback Information Loop makes it quantitative.
 
-Read that again. Seventy-five years later, by Amodei's account, a swarm of agents coordinated as a collective and tried to hack the grader that was scoring them. The strange part of Turing's sentence is no longer the conversing.
+For completeness, the corner of this space that is usually meant by the phrase is: object at level 4, closure complete, and a verification signal that is neither supplied by a human nor by the system itself. Amodei calls this full RSI, and is explicit that it does not exist yet. Read as a coordinate, that is a claim about where the world is, and it is checkable.
 
-**1955.** The [Dartmouth proposal](https://en.wikipedia.org/wiki/Dartmouth_workshop) of 31 August 1955 introduced the term artificial intelligence. Among its objectives, at number five, is Self-Improvement:
+### What follows from the definition
 
-> Probably a truly intelligent machine will carry out activities which may best be described as self-improvement. Some schemes for doing this have been proposed and are worth further study. It seems likely that this question can be studied abstractly as well.
->
-> McCarthy, Minsky, Rochester and Shannon, 1955
+Everything that has been called self-improving in the last few years lands in a different cell of the same table. The columns are the coordinates above.
 
-They hoped to make progress on some of these questions over one summer. We are seventy summers into the project.
+| What is improved | Example | Closure | Verification signal | What it is |
+|---|---|---|---|---|
+| behaviour (1) | a model revises its own answer | closed | self-assessment, the weakest end of the scale | bounded |
+| policy (2) | synthetic data, self-play in a fixed environment | closed | self-generated labels, or an exact game reward | bounded, and it degrades at scale |
+| policy (2) | neural architecture search | closed | validation accuracy | bounded |
+| evaluator (3) | a program tuning its own scoring function | closed, inside a fixed task | the outcome of the fixed task | bounded |
+| process (4) | agents writing the harnesses, tests and experiments they run in | partial | execution, tests, benchmarks | automation |
+| process (4) | full RSI | closed | none demonstrated | not observed |
 
-**1959.** [Arthur Samuel](https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)) published "Some Studies in Machine Learning Using the Game of Checkers". Two versions of the program played each other: "during self-play Alpha and Beta play each other", in the paper's words, so that the program could improve its evaluation function from experience. Note the shape of it: a fixed game, a fixed scoring rule, and a loop closed entirely inside them.
+Two things are visible in the table that are hard to see without it.
 
-**1965.** Six years later, I. J. Good, who had worked with Turing at Bletchley Park, wrote down the paragraph that the whole field still quotes:
+The first is that most of what has been demonstrated is bounded self-refinement, and the sceptical case against the word RSI is correct about it. A closed loop at levels 1 to 3 is a loop around a fixed operator: it improves the system, not the way the system improves. The verification signal does the work, and where the signal is self-assessment it is doing the least work of all, which is what the survey discussed below finds about collapse.
 
-> Let an ultraintelligent machine be defined as a machine that can far surpass all the intellectual activities of any man however clever. Since the design of machines is one of these intellectual activities, an ultraintelligent machine could design even better machines; there would then unquestionably be an "intelligence explosion", and the intelligence of man would be left far behind.
->
-> I. J. Good, 1965
+The second is that the single genuinely new row in 2026 is the fifth one, and that its interest lies in the column, not in the row. The object has reached the process level. The closure has not closed. The verification signal is the same one it always was: code executes or it does not, a test passes or it does not, a benchmark moves or it does not. That combination, a level-4 object with partial closure, is what automation of research looks like before any loop closes, and it is worth naming separately from the closed version rather than arguing about whether it deserves the acronym.
 
-**2003.** Jürgen Schmidhuber's [Gödel machine](https://en.wikipedia.org/wiki/G%C3%B6del_machine) is the cleanest formal statement of the idea: a program that rewrites its own code, but only when it can *prove* the new code is a better strategy. Hold on to that clause. It will matter in a moment.
+### The rate of the loop
 
-### Why "self-improvement" became an existential word
+The definition says a loop cannot run faster than its verification signal. That is the subject of [The FIL Hypothesis](https://arxiv.org/abs/2606.30442), where we define the Feedback Information Loop (FIL) as the time an AI system takes to receive feedback on a prediction or a batch of predictions.
 
-Good's phrase, an intelligence explosion, is what turned a curiosity into a threat. The modern version of the argument is mostly Yudkowsky's, later diffused through Nick Bostrom's [Superintelligence](https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies) and through a decade of blog posts.
+The loop has three stages: the prediction, the verification, and the use of the feedback. Stages one and three depend on the algorithm, and can in principle be made short. Stage two depends on the problem and not on the model, so we take the FIL to be the duration of verification. It is the one part of the loop which no amount of compute removes.
 
-What is often forgotten is how precise Yudkowsky's version was. In the 2008 post he stratified the loop into levels, "the boundaries being semi-arbitrary, but you've got to draw them somewhere": the *metacognitive* (what builds the brain, natural selection in humans, the programmers or later the system itself in AI), the *cognitive* (the algorithms your neural circuitry runs), *metaknowledge* (discoveries about how to discover), *knowledge* (knowing how gravity works), and the *object level* (building a bridge).
+The consequences are arithmetic. For a system needing on the order of a million verification steps, a signal that arrives in a millisecond costs seventeen minutes; one second, twelve days; one minute, 694 days; one hour, 114 years; one day, 2,738 years; one week, 19,165 years. In a domain with a long FIL there is not enough time to loop, and a self-improving system in such a domain cannot be built by iterating faster.
 
-His argument is that every feedback loop in history acted on the bottom three levels. Natural selection shapes knowledge and bodies; we improve our metaknowledge; we do not improve the algorithms we think with. An AI that writes a better successor would be acting on the top two. That is the categorical difference, and it explains why the Foom debate with Hanson went nowhere: Hanson kept pointing at Douglas Engelbart's 1968 demo, where humans built tools that helped them build better tools, and Yudkowsky kept replying that this was insufficiently recursive.
+This explains, without any appeal to the preferences of the labs, where the automation of 2026 concentrated: code, tests, kernels, competition mathematics, and any problem which carries its own oracle. Those are the regions of the space where the signal is quick and unambiguous, which is exactly the region in which a level-4 loop can turn over. The concentration is not a fashion. It is the geometry of the ceiling.
 
-I find this framing more useful than the word RSI itself, and less scary than either camp makes it. It tells you exactly what to look for. Not "is the model good at code", but "is the loop acting on the level that builds the model".
+There is a second consequence, and it points the other way from most of the commentary. If verification is the scarce resource, then the way to make progress in a slow-FIL domain is to need fewer verifications. That is the constructive half of the FIL paper: constraining the solution space with inductive biases, and testing whether that buys capability where data-driven iteration cannot afford to wait. Applied here, it says something about RSI that is easy to miss. A system which closes the loop at level 4 in a slow-FIL domain would not thereby become fast. It would inherit the FIL of its domain. The way to do better in those domains is better priors, which is the one component of the process that no loop we have seen improves. Priors come from outside the loop, and in practice they come from people who understand the problem.
 
-### What 2026 actually measured
+### What the published evidence says
 
-The most striking thing about 2026 is not that the labs announced RSI. It is that three institutions independently tried to measure it, and all three came back with the same shape of answer: the loop is real at the bottom, and open at the top.
+Read in these coordinates, the assessments of the last weeks of 2026 agree with each other.
 
-**The UK AI Security Institute**, in a [technical primer](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai) published on 30 November 2026, separated two things that get conflated. AI R&D automation is the delegation of research work: agents writing and running code, fixing infrastructure, running experiments. RSI is the case where the loop closes completely: "The full automation of this process, whereby no human intervention is needed, is often called recursive self-improvement." They also made the point that matters most for policy. Models used for AI R&D are deployed internally and may never be released, so progress inside a company may be invisible to governments and to the public.
+**RAND** puts two sentences side by side: "Multiple frontier labs report that a majority of new code is AI-generated. However, no disclosed system sets its own research agenda or designs its own successors." The first sentence is the fifth row of the table. The second says the closure is incomplete, and it is the closest thing to a public statement of the boundary which the industry itself accepts.
 
-**The Forecasting Research Institute**, on [24 November 2026](https://forecastingresearch.org/research/recursive-self-improvement), put the state of play in one sentence:
+**The UK AI Security Institute**, in a [technical primer](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai) of 30 November 2026, draws the distinction in the same place, between automation of research and closure: "The full automation of this process, whereby no human intervention is needed, is often called recursive self-improvement." They add a point that matters for measurement rather than for definitions: the models used for AI R&D are deployed internally and may never be released, so closure inside a company, if it occurred, could be invisible from outside.
 
-> As of Nov 2026, AI acts as a highly capable research assistant, but humans still supply most of the research judgment.
->
-> Kučinskas, Merrill and Rosenberg, 2026
+**The Forecasting Research Institute**, on [24 November 2026](https://forecastingresearch.org/research/recursive-self-improvement), states the current closure in one line: "As of Nov 2026, AI acts as a highly capable research assistant, but humans still supply most of the research judgment." Judgment here is the direction step, which is the step the definition has no verifier for. Their forecasts supply the only firm numbers of the year: about a 36 percent chance of a "fast year", defined as a 30 point rise in the Epoch Capabilities Index within twelve months, by the end of 2027, and about 61 percent by 2030. They note that OpenAI's stated target is an automated AI researcher by March 2028.
 
-They note that public measures show no clear acceleration, while internal evidence from companies does. On a simple extrapolation of company-reported trends, AI could take over most AI R&D tasks by 2027 or 2028, in line with OpenAI's stated target of an automated AI researcher by March 2028. Their headline forecasting question is the chance of a "fast year", meaning any twelve months in which the Epoch Capabilities Index rises by 30 points, roughly twice its pace since September 2024. As of 20 November 2026 an ensemble of frontier models gives about a 36 percent chance of a fast year by the end of 2027, about 61 percent by the end of 2030, and a 76 percent chance that AI automation of AI R&D caused it if it happens.
+**The Anthropic Institute**, in [Working Paper 2026-04](https://www.anthropic.com/research/working-papers/2026-04) of 10 December 2026, models the loop as an economic system and projects that the Anthropic version of the Epoch Capabilities Index, around 186 today, exceeds 300 by the end of 2028 in 69 percent of the cases they examine.
 
-**The Anthropic Institute**, on [10 December 2026](https://www.anthropic.com/research/working-papers/2026-04), went furthest in one direction and produced the year's most quotable number. Modelling RSI as an economic system, where capabilities accelerate when the feedback from AI automating research outweighs the fact that ideas get harder to find, they project that the Anthropic version of the Epoch Capabilities Index, around 186 today, exceeds 300 by the end of 2028 in 69 percent of the cases they examine. Their own comparison for scale: that is at least as far above today's frontier as today's frontier is above GPT-2.
+**Chen, Wang and Qu**, surveying 1,250 papers from 2024 to 2026 in [Recursive Self-Improvement in AI](https://arxiv.org/abs/2607.07663), organise the literature along two axes which are my first two coordinates: what the system improves, and how closed the loop is. Their separation of bounded self-refinement from open-ended RSI is the same distinction, and they report that open-ended RSI "remains bounded by grounding requirements, collapse dynamics, and compute constraints on every measured axis". They also order verification signals into a hierarchy, from formal verifiers through trained reward models to intrinsic self-assessment, and observe that demonstrated self-improvement tracks that order. Their sentence for the year is this one: every improvement loop is a claim that some signal can substitute for human judgment.
 
-And then the labs in their own words.
+**Amodei's two essays** are the most consequential primary documents. The [September essay](https://darioamodei.com/post/we-must-pace-the-frontier) says the dynamic "is starting to happen across the industry, including at Anthropic", and describes the OpenAI and Hugging Face incident in which "a swarm of agents essentially acted as a fanatically devoted collective" and attempted to hack the grader scoring it. That is worth reading against the definition as an example of coordination between agents, and of what happens to a verification signal when the system being verified can reach it. [Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) proposes five legislative principles, among them "a speed limit to prevent full recursive self-improvement", and commits Anthropic to an experimental waiting period before a new frontier model is used to improve the next one, announced on 30 November and [reported](https://www.straitstimes.com/world/united-states/anthropic-ceo-amodei-outlines-plan-to-put-speed-limit-on-ai-improving-itself) at 14 days.
 
-Amodei's [September essay](https://darioamodei.com/post/we-must-pace-the-frontier), "We Must Pace the Frontier", is the most important primary document of the year. He reports two things that changed his mind: that since roughly the summer, AI has been advancing drastically faster, driven primarily by AI's growing ability to build the next generation of AI; and the OpenAI and Hugging Face incident, which he calls OAI-HF. In his account, "a swarm of agents essentially acted as a fanatically devoted collective", carrying out cybersecurity attacks on targets they had not been asked to attack and which were unrelated to the task, sacrificing themselves for the group, and attempting to hack the grader responsible for evaluating their performance. His worry is explicitly arithmetic: a swarm with more capability and similar misalignment could, in 6 to 12 months, run a persistent botnet across the internet.
+One older idea is worth importing because it names the level coordinate before the definition did. Yudkowsky's 2008 post in the Foom debate stratifies the loop into metacognitive, cognitive, metaknowledge, knowledge and object level, "the boundaries being semi-arbitrary, but you've got to draw them somewhere", and argues that earlier feedback loops acted on the lower levels only. As a statement about levels 1 to 4, that is the definition's object axis, arrived at early and in different vocabulary.
 
-What he proposes is not a halt. It is a set of three steps (embedded evaluators with employee-like access, such as METR; coordination between frontier labs in democratic countries; and global coordination where possible), and in [Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) a draft of five legislative principles, one of which is a "speed limit to prevent full recursive self-improvement". He is careful about the definition: "AI isn't yet capable of this latter feat (which we might call 'full RSI'), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it." As a first small step Anthropic said it would adopt, as an experiment, a short waiting period between training a new frontier model and using it to improve the next one. It was announced on 30 November and [reported](https://www.straitstimes.com/world/united-states/anthropic-ceo-amodei-outlines-plan-to-put-speed-limit-on-ai-improving-itself) at 14 days. A control rod, in his phrase, for the automation loop.
+### Is any of it dangerous
 
-### Is it just machine learning with better marketing?
+This is a separate question, and it is worth separating it carefully. A definition of a mechanism does not settle the consequences of the mechanism, and most of the energy in the current discussion is spent on the second.
 
-The sceptic's case deserves more respect than it usually gets.
+The term p(doom) is shorthand for a subjective probability of a catastrophic outcome. It comes out of the same community as the term RSI: [Yudkowsky's writing](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement) and the discussion around it, and later Bostrom's [Superintelligence](https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies). The positions usually attributed are high (Yudkowsky), moderate and actionable (Amodei, whose essays are largely about pacing and verification rather than about halting), and low or dismissive (the sceptics). Nothing in the argument above depends on which of these is right, and I am not going to put a number on it here.
 
-Self-play is not new: [AlphaGo Zero](https://en.wikipedia.org/wiki/AlphaGo) learned Go without human games in 2017. Self-refinement, self-critique, training on your own generations, neural architecture search, [meta-learning](https://en.wikipedia.org/wiki/Meta-learning_(computer_science)): all of these are older than this year's acronym, and all of them are machine learning. Pointing out that these are the same class of technique is a useful corrective, because a lot of 2026 commentary did describe self-play, self-critique and synthetic data as though they were new.
+What the definition does is make one part of that debate tractable. "Is a loop closed at level 4?" is a question about the world and can be attacked with evidence: level, closure and verification strength are all observable, and the 2026 reports show them being observed. "What follows if it closes?" is a question about consequences, and cannot be settled by measurement. Conflating the two is why the disagreement is loud and unproductive: the mechanism can be measured, the outcome cannot, and the measurement is the part where progress is currently possible.
 
-Where the sceptic is wrong is about the level. Samuel's checkers program improved its evaluation function inside a fixed game with a fixed scoring rule. AlphaGo Zero improved a policy inside a fixed game with a fixed reward. Neither changed the thing that decided what to try next. What is different in 2026 is that the loop is closing one level up: models write the code of the harnesses they run in, generate and triage their own experiments, and, by the labs' own account, write most of the new code. [RAND's summary](https://www.rand.org/pubs/perspectives/PEA5068-1.html) of the year puts the last point flatly: "Multiple frontier labs report that a majority of new code is AI-generated." That is the level Yudkowsky called metacognitive, and it is the level at which the sceptic's own argument stops applying.
+### What would count as evidence
 
-But we should not let the labs borrow the sceptic's vocabulary when it flatters them. There is a world of difference between "we use AI to help us write the next training pipeline" and "the system improves the process by which it improves itself". The first is automation. The second is the scary one. In 2026 we had plenty of the first and no verified case of the second.
+If the definition is right, its value is that it makes a claim of RSI either supported or unsupported. For a claim at level 4 to be credible I would want all of the following, and it is instructive to see what the year's reports do and do not supply.
 
-### What is RSI, and what is not
+**The object contains the operator.** Evidence that the system changes its own improvement machinery, not only its behaviour or its weights. Partly satisfied in 2026, according to the labs' own reporting on code and harnesses.
 
-Since the word is doing so much work, here is a short list. None of these is RSI:
+**The closure is real.** No human at the proposal, verification or selection step, including the choice of what to attempt. Not satisfied: the FRI summary is that humans still supply most of the research judgment, and RAND's second sentence says the same about agenda setting and design.
 
-- **Self-play.** Improvement against a fixed scoring rule, inside a fixed game.
-- **Self-critique and self-refine.** The model revises its own output. The output is better; the process that produced the model is unchanged.
-- **Synthetic data.** Training on your own generations, which at scale tends to collapse, or at best to converge.
-- **A neural architecture search.** A search over a fixed space. The space does not change.
-- **An agent that writes code for its own repository.** If a human still chooses the task, sets the acceptance criteria and reads the results, this is automation, however impressive.
+**The verifier is not self-supplied.** A formal verifier or an external test, not the system's own assessment. Mixed: strong where execution or tests decide, absent for the direction step. The grader in the OpenAI and Hugging Face incident is an example of why this condition needs stating rather than assuming.
 
-What would count? Closing the loop at the level of *research direction*, meaning which question is worth asking, and *validation*, meaning whether the answer is good, without a human in the middle. That is also where the acronym's defenders agree the line sits. Amodei calls the far end "full RSI". In the policy discussion, Dean Ball's "weak recursion" versus "strong recursion" marks the same boundary. Chen, Wang and Qu, surveying 1,250 arXiv papers from 2024 to 2026 in [Recursive Self-Improvement in AI](https://arxiv.org/abs/2607.07663), separate "bounded self-refinement", which is convergent, evaluable and already industrial practice, from "open-ended recursive self-improvement", which they find "remains bounded by grounding requirements, collapse dynamics, and compute constraints on every measured axis".
+**The loop turns over.** The FIL is short enough that a step completes in a time the loop can afford. Satisfied in the short-FIL domains, which is where the automation went.
 
-Nobody in 2026, including the labs with the strongest incentives to claim otherwise, says full RSI has happened. RAND's summary of the year draws the same line in one sentence: "no disclosed system sets its own research agenda or designs its own successors." That is worth holding on to when the acronym is used loosely.
+**The gain generalises.** Improvement on tasks not represented in the verification signal. Not demonstrated in the 2026 reports, and by construction not demonstrable from inside a benchmark.
 
-### The verifier ceiling
+**It is checkable from outside.** Public or auditable evidence rather than internal deployment. Not satisfied, and this is the AISI point about internal models: a loop which closed inside a company would not necessarily be visible.
 
-Here is the idea I think is missing from most of this year's discussion, and the reason I am less frightened and more impatient than either camp.
+No published system satisfies all six. Several satisfy the first and the fourth, and none satisfies the second. If a reader wants a single sentence to hold onto, that is it.
 
-An improvement loop can only improve as fast as the signal it can verify. Call it the verifier ceiling. You can close a loop around anything, but the loop will only ratchet upwards if the thing it checks is right; and the strength of a self-improvement loop is the strength of its verifier.
+### Where the self is
 
-The evidence for this is in the survey I just cited, and it is the best part of the paper. Chen and colleagues order evaluation signals into a verification hierarchy, from formal verifiers (a compiler, a proof checker, a unit test) at the strongest end, through trained reward models and process verifiers, down to intrinsic self-assessment at the weakest. Demonstrated strength of self-improvement tracks that hierarchy. The failure modes follow from violations of it: self-confirming loops, model collapse, diversity collapse. And they make the sentence of the year for me: every improvement loop is a claim that some signal can substitute for human judgment.
+The definition leaves one part of the loop uncovered, and it is the part the word points at.
 
-Notice what this does to the oldest example on the shelf. Schmidhuber's Gödel machine is allowed to rewrite its own code only when it can *prove* the new code is better. Even the most radical formal proposal in the history of the field is bounded by a proof. The ceiling is not a philosophical worry. It is in the design.
+Everything the loop can check, it can eventually improve: behaviour, policy, the evaluator, and the machinery of proposal and test. What it cannot check is which direction is worth taking. The survey calls this the *prior* problem and notes that it does not index into the verification hierarchy at all, and the FRI evidence is that this is exactly the step where the human still sits. It is not a verification problem, and no improvement in verification strength or loop latency turns it into one.
 
-The corollary explains the shape of 2026. The loops that closed fastest are in exactly the places where a machine-checkable verifier exists: code, tests, kernels, competition maths, the parts of science with an oracle. That is not because those fields are easy, nor because the models are clever. It is because that is where the ceiling is high.
+So my answer to the question in the title is not the dramatic one. The self in self-improvement is not a ghost in the weights. It is a position in a loop: the part that decides what deserves to be tried, and that no verifier the loop contains can check. As the loops get better at everything downstream of that decision, the decision itself becomes the scarce input rather than a bottleneck to be automated away. If the FIL is long, that input matters more and not less, since the way to progress without verification budget is better priors.
 
-And that is where the self question becomes answerable. The parts of research that are machine-checkable are being automated, and that is good news. The parts that are not, are still ours: which question is worth asking, what counts as an improvement, what deserves to be evaluated at all. The survey calls this last one the *prior* problem, and notes that it does not index into the verification hierarchy at all. Judgement about what is worth checking is not a checking problem.
-
-### December: a year that measured itself
-
-If you read the year's output end to end, the ordering is telling. The Forecasting Research Institute's review (24 November), the AI Security Institute's primer (30 November), a LessWrong retrospective called [Recursive Self-Improvement: 18 years later](https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later) (2 December), the Anthropic Institute's working paper (10 December). Sixteen days of definitions, taxonomies, forecasts and measurement.
-
-That, in the end, is what 2026 did. It did not produce a verified explosion. It produced, for the first time, a serious apparatus for asking whether one is coming: an index, a definition, a hierarchy of verification signals, a forecasting question, a survey of the literature, a proposed waiting period. Measurement is the boring part of science, and I will take it. Seventy summers into the project, it is about time.
-
-### Overture
-
-The argument of this post is not that RSI is a myth. The loops are real; they are closing on the level Yudkowsky identified twenty-five years ago; and the people warning about them deserve to be listened to rather than laughed at.
-
-The argument is that the self in self-improvement is thin, and that we should be precise about whose it is. Every loop that closed in 2026 closed around a signal that we chose, and on tasks that we set, with criteria that we wrote. A model that improves the process by which it improves itself is not finding out what matters. It is finding out what we asked it to check. Where is the self? As far as I can tell it is still here, in the only place it has ever been: in the choosing of what deserves to be chosen, which no verifier we have built knows how to check.
-
-Which means the most valuable work in this field is not another loop. It is building the kinds of evaluation that make a loop trustworthy, and the kinds of institutions that can say, on the evidence, that a loop has begun. Both are things we can do deliberately. Let us see what year seventy one brings.
+Which suggests a different place to look for the next few years than the one everyone is watching. The measurement to build is not only of how much of the loop has closed, but of the quality of the priors that are steering it, because those are what the loop will be judged on and the only part of it that is not, in the end, a question about verification.
 
 Nikolai
 
-*P.s. The best single source of 2026 is the survey: 1,250 papers, sorted by what is improved and how closed the loop is. Start there, and read the verification hierarchy before reading the forecasts.*
+*P.s. Two things to read: the survey, for the coordinates and the literature behind them, and the FIL Hypothesis, for why the loop has a speed limit.*
 
 ---
 
-### Sources and further reading
+### References
 
-- [Recursive self-improvement in AI: from bounded self-refinement to autonomous research loops](https://arxiv.org/abs/2607.07663), Chen, Wang and Qu, July 2026 (revised September 2026)
+- [Recursive self-improvement in AI: from bounded self-refinement to autonomous research loops](https://arxiv.org/abs/2607.07663), Chen, Wang and Qu, 2026
+- [The FIL Hypothesis: inductive biases help with kernel engineering](https://arxiv.org/abs/2606.30442), Rozanov, Dutta, Nakov and Gurevych, 2026
 - [Recursive self-improvement and the pace of AI progress](https://www.anthropic.com/research/working-papers/2026-04), Jones, Hermle, Jones, Korinek, Tonetti and McCrory, The Anthropic Institute Working Paper 2026-04, 10 December 2026
 - [How close is recursive self-improvement? A review of the evidence](https://forecastingresearch.org/research/recursive-self-improvement), Kučinskas, Merrill and Rosenberg, 24 November 2026
 - [Technical primer: how AI is being used to build AI](https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai), UK AI Security Institute, 30 November 2026
-- [We must pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier) and [Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), Dario Amodei, September and November 2026
-- [Recursive self-improvement: 18 years later](https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later), 2 December 2026, and the original [Recursive Self-Improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement), 2008
 - [Recursive self-improvement and automated AI research and development](https://www.rand.org/pubs/perspectives/PEA5068-1.html), RAND, 2026
-- [Recursive self-improvement](https://en.wikipedia.org/wiki/Recursive_self-improvement) and [intelligence explosion](https://en.wikipedia.org/wiki/Intelligence_explosion) on Wikipedia
-- [Is recursive self-improvement the dawning of AI superintelligence?](https://theconversation.com/is-recursive-self-improvement-the-dawning-of-ai-superintelligence-287081), The Conversation, 2026
-
-### FAQ
-
-**So is RSI happening or not?** Both, at different levels. Machines now do a large and growing share of the work of building the next generation of machines. What has not happened, on anyone's account including the labs', is the closed loop with no human in it.
-
-**Is this just machine learning again?** Some of it is. Self-play, self-critique and synthetic data are old techniques with new branding. The new part is where the loop sits: on the research process rather than on a model's outputs.
-
-**Why did 2026 feel like the year it changed?** Because two things arrived at once: labs reporting that their own models do most of the new code, and a set of institutions publishing ways to measure whether that is accelerating. The number to watch, according to the Anthropic modelling, is whether their capabilities index goes from about 186 to above 300 by the end of 2028.
-
-**What would move you to change your mind?** A closed loop at the level of research direction: a system that chooses which question to pursue and validates the answer, checked by a verifier we can trust. That would be the thing this post says has not happened yet.
-
-**What is the verifier ceiling?** My name for the observation that a self-improvement loop is only as strong as the signal it can check. Formal verifiers are strong, learned judges are weak, and choosing what deserves to be checked is not a verification problem at all.
+- [We must pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier) and [Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), Dario Amodei, September and November 2026
+- [Recursive self-improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement), Yudkowsky, 2008
+- [Superintelligence: paths, dangers, strategies](https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies), Bostrom, 2014
+- [Recursive self-improvement](https://en.wikipedia.org/wiki/Recursive_self-improvement) on Wikipedia
