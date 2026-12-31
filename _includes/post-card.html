@@ -1,0 +1,7 @@
+{% assign post = include.post %}
+  <article class="post-card">
+    <p class="post-card__meta">{{ post.date | date: "%d %B %Y" }} · {% include read-time.html %}</p>
+    <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
+    <p>{{ post.excerpt | strip_html | truncate: 240 }}</p>
+    <a class="post-card__link" href="{{ site.baseurl }}{{ post.url }}">Read post →</a>
+  </article>

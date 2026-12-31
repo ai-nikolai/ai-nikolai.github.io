@@ -9,6 +9,21 @@
     widgets[i].classList.add("is-enhanced");
   }
 })();
+/* Blog index: the full stop at the end of the intro line toggles the posts
+   marked hidden in their front matter. */
+document.addEventListener("click", function (event) {
+  var peek = event.target.closest("[data-post-peek]");
+  if (!peek) return;
+  var target = document.getElementById(peek.getAttribute("aria-controls"));
+  if (!target) return;
+  var opening = target.hasAttribute("hidden");
+  if (opening) {
+    target.removeAttribute("hidden");
+  } else {
+    target.setAttribute("hidden", "");
+  }
+  peek.setAttribute("aria-expanded", opening ? "true" : "false");
+});
 document.addEventListener("click", function (event) {
   var button = event.target.closest("[data-copy]");
   if (!button) return;

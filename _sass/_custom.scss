@@ -375,6 +375,40 @@ h6 {
   font-weight: 600;
 }
 
+/* Hidden posts. The toggle is the full stop at the end of the intro line, so
+   it reads as punctuation until it is hovered or focused. */
+.post-intro {
+  margin-bottom: 0.85em;
+}
+
+.post-peek {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: default;
+}
+
+.post-peek:hover {
+  cursor: pointer;
+  color: var(--global-link-color);
+}
+
+.post-peek:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+  color: var(--global-link-color);
+}
+
+/* .post-grid sets display, which would otherwise beat the hidden attribute */
+.post-grid[hidden] {
+  display: none;
+}
+
 /* MoonOceans install snippet on the projects page */
 .project-item--moonoceans {
   align-items: start;
