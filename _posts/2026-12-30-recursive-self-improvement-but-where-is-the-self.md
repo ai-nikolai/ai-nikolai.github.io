@@ -3,7 +3,7 @@ layout: single
 title: "The FIL Hypothesis: RSI or no RSI"
 date: 2026-12-30
 permalink: /blog/recursive-self-improvement-but-where-is-the-self/
-excerpt: "RSI or no RSI is settled by the Feedback Information Loop: a definition, a six-condition checklist for claims, a four-field reporting protocol, and a token-matched test in slow-FIL domains."
+excerpt: "RSI or no RSI is settled by the Feedback Information Loop: a definition, a six-condition checklist for claims, a four-field reporting protocol, and a token-matched test at two verification latencies."
 categories: writing
 tags:
   - recursive self-improvement
@@ -26,7 +26,7 @@ Recursive self-improvement, or RSI, is currently used for at least four distinct
 
 These are different objects of study. They are measured differently, they have different evidence, and they imply different conclusions. An argument that moves between them is not an argument, and a good deal of the current dispute is of exactly that kind.
 
-So the question in the title, RSI or no RSI, is a question about which of these four is meant, and about what would have to be true for the strongest of them to hold. This post sets out one definition, and then uses it: on the cases people usually mean, on the arithmetic of how fast a loop can run, on what was published in 2026, and on a token-matched experiment in a slow-FIL domain.
+So the question in the title, RSI or no RSI, is a question about which of these four is meant, and about what would have to be true for the strongest of them to hold. This post sets out one definition, and then uses it: on the cases people usually mean, on the arithmetic of how fast a loop can run, on what was published in 2026, and on a token-matched experiment at two verification latencies.
 
 A position paper of the same name, *The FIL Hypothesis: RSI or No RSI*, is under review; this post is its longer and less formal companion, and it also carries the protocol the paper proposes.
 
@@ -155,9 +155,13 @@ If the definition is right, its value is that it makes a claim of RSI either sup
 
 No published system satisfies all six. Several satisfy the first and the fourth, and none satisfies the second: humans still supply most of the research judgment, and no disclosed system sets its own research agenda or designs its own successors. The same six conditions are Table 1 of the position paper.
 
-### What the budget buys in a slow-FIL domain
+### What the budget buys at two verification latencies
 
-A position that cannot be tested is not worth much, so the paper reports the comparison it implies. Give iteration and sampling the same budget of tokens, and see what the budget buys. Two slow-FIL benchmarks, one model (Qwen3-Coder-30B-A3B-Instruct), twenty to thirty million tokens per row, and Best-of-N as the control that spends the same budget with no feedback.
+A position that cannot be tested is not worth much, so the paper reports the comparison it implies. Give iteration and sampling the same budget of tokens, and see what the budget buys. That is only an ordering test if the two benchmarks sit at different points on the FIL axis, and they do.
+
+A correction to the first draft of this post, which called both benchmarks slow-FIL. Verification on KernelBench compiles a CUDA extension, loads the model, checks correctness and profiles with three warm-up and three timed runs; in my runs the median wall-clock per iteration is 153 seconds at a median of 9,020 tokens per iteration. Verification on AlgoTune runs the candidate on the task inputs and compares it with the reference; the candidate's own compute has a median of 0.17 seconds, and the median wall-clock per iteration is 89 seconds at 21,682 tokens per iteration. The shorter loop carries 2.4 times more generation and still finishes sooner, so the difference is the verifier: on the order of two minutes per candidate on KernelBench against seconds on AlgoTune. Neither is the sub-second loop of a game or a classification task, and neither is a chemical synthesis. FIL is a continuum and these are two points on it.
+
+One model (Qwen3-Coder-30B-A3B-Instruct), twenty to thirty million tokens per row, and Best-of-N as the control that spends the same budget with no feedback.
 
 | KernelBench level 1 (100 tasks) | Valid | Median | fast@1 | Tokens |
 |---|---|---|---|---|
@@ -178,9 +182,11 @@ A position that cannot be tested is not worth much, so the paper reports the com
 | Advanced + debug | 114 | 1.001 | 58 | 42.3M |
 | OpenEvolve | 138 | 0.993 | 61 | 27.9M |
 
-Three readings, and they are mixed in a way that supports a position rather than a side. Feedback buys validity, not speed-ups: on AlgoTune iteration moves valid solutions from 72 to 116 and fast@1 from 38 to 58, while on KernelBench sampling yields more valid solutions than iteration (41 against 35) and iteration yields a better median (0.737 against 0.313) although fast@1 barely moves (10 against 11). The verifier is the expensive part: twenty to thirty million tokens buy on the order of a hundred valid KernelBench solutions, and the failures are dominated by incorrect and compile errors rather than crashes, which is verification rejecting candidates rather than the agent failing to write code. And constraints are a sharp instrument: requiring a CUDA kernel collapses OpenEvolve from 89 valid to 5, while the softer debug feedback helps one row and hurts another.
+The ordering is what the position predicts. Where the loop is short, iteration pays: on AlgoTune it moves valid solutions from 72 to 116 and fast@1 from 38 to 58 at a comparable budget. Where the loop is long, it does not: on KernelBench sampling yields more valid solutions than iteration (41 against 35), fast@1 barely moves (10 against 11), and iteration shows only a better median (0.737 against 0.313). The same saturation appears inside AlgoTune, where the much larger budget of the Advanced rows buys nothing beyond Recursive (119 against 116 valid, both 58 fast@1).
 
-That is the honest state of the method I would like to be stronger than it is. Inductive biases are a real lever in a slow-FIL domain, and as implemented they are a weak and unstable one.
+The verifier is the expensive part: on KernelBench an iteration spends 9,020 tokens and 153 seconds, where AlgoTune spends 21,682 tokens in 89 seconds. Failures are dominated by incorrect and compile errors rather than crashes, which is verification rejecting candidates rather than the agent failing to write code. And constraints are a sharp instrument: requiring a CUDA kernel collapses OpenEvolve from 89 valid to 5, while the softer debug feedback helps one row and hurts another.
+
+That is the honest state of the method I would like to be stronger than it is. Inductive biases are a real lever in the slower domain, and as implemented they are a weak and unstable one.
 
 ### The protocol
 
